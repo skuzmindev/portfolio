@@ -156,9 +156,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Stack */}
+      {/* Background */}
       <section className="py-16">
-        <SectionLabel>Stack</SectionLabel>
+        <SectionLabel>Background</SectionLabel>
         <dl className="space-y-6">
           {[
             ...STACK,

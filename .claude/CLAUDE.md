@@ -32,7 +32,7 @@ src/app/
   (site)/
     layout.tsx            ← Navigation + Footer shell, ThemeProvider
     error.tsx             ← segment error boundary
-    page.tsx              ← / (hero, about, stack, recent work, press, contact)
+    page.tsx              ← / (hero, about, background, recent work, press, contact)
     not-found.tsx         ← 404
     work/
       page.tsx            ← /work list, all kinds (SSG)
