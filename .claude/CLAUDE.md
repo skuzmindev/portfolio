@@ -132,7 +132,8 @@ against a contrast target on **both** grounds it can appear on — `subtle-
 foreground` is 52% and not 55% because 55% measured 4.12:1 on `muted`.
 Measured, light / dark: foreground 16.94 / 14.45, muted-foreground 7.39 /
 8.25, subtle-foreground 5.27 / 5.64. Opacity survives only for a disabled
-state and two decorative marks, which is what it is honestly for.
+state and one decorative mark (the `WorkCard` kind icon), which is what it is
+honestly for.
 
 Hover and active mix toward `--foreground`, never toward black: one
 expression for both themes, and contrast always increases. Mixing black is

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { badgeVariants } from '@/components/ui/badge';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { CREDENTIALS, FOCUS_AREAS, MATH_TOPICS } from '@/lib/profile';
@@ -202,10 +203,10 @@ function Band({
 
 function TagList({ items }: { items: string[] }) {
   return (
-    <ul className="flex flex-wrap gap-x-5 gap-y-2 text-muted-foreground">
+    // Pills, not bullets: a round bullet is indistinguishable from the sheet's dots.
+    <ul className="flex flex-wrap gap-1.5">
       {items.map(item => (
-        <li key={item} className="flex items-center gap-2">
-          <span className="h-1 w-1 shrink-0 rounded-full bg-foreground/40" />
+        <li key={item} className={badgeVariants({ variant: 'soft' })}>
           {item}
         </li>
       ))}
