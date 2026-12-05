@@ -3,7 +3,7 @@ const LANGUAGE_COLORS: Record<string, string> = {
   // ponytail: only languages that appear; add a linguist colour when a new one does.
   typescript: '#3178c6',
   python: '#3572A5',
-  java: '#b07219',
+  rust: '#dea584',
   c: '#555555',
   'c++': '#f34b7d',
   sql: '#e38c00',
