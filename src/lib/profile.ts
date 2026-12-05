@@ -50,12 +50,13 @@ export const MATH_TOPICS = [
 ];
 
 export const FOCUS_AREAS = [
-  'Quantum computing',
-  'Quantitative Trading',
-  'Robotics',
-  'Artificial intelligence',
-  'Systems engineering',
-  'Data Engineering',
+  'Quantum Computing',
+  'Quantitative Development',
+  'Quantitative Research',
+  'Artificial Intelligence',
+  'Systems Engineering',
+  'Computer Architecture',
+  'Networking and Data Communication',
 ];
 
 /**

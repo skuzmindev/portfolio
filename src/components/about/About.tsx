@@ -79,7 +79,7 @@ export function About() {
       </Band>
 
       <Band
-        label="Research"
+        label="Research and interests"
         image="/images/about-research.webp"
         alt="Presenting research at a conference"
         flip
