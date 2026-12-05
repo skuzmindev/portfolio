@@ -1,7 +1,7 @@
 import { linkVariants } from '@/components/ui/link-variants';
 import { NOW } from '@/lib/profile';
 
-/** The current-role fact, shared by the home hero and the /about header. */
+/** The current-role fact, shown in the home hero facts row. */
 export function NowFact() {
   return (
     <>

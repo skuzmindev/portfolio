@@ -32,8 +32,7 @@ src/app/
   (site)/
     layout.tsx            ← Navigation + Footer shell, ThemeProvider
     error.tsx             ← segment error boundary
-    page.tsx              ← / (hero, stack, recent work, press, contact)
-    about/page.tsx        ← /about
+    page.tsx              ← / (hero, about, stack, recent work, press, contact)
     not-found.tsx         ← 404
     work/
       page.tsx            ← /work list, all kinds (SSG)
@@ -41,13 +40,14 @@ src/app/
 ```
 
 Root metadata sets a `title.template` of `%s — Serhii Kuzmin`, so page-level
-`title` values are bare (`'Work'`, `'About'`, the item title) — don't re-add the
+`title` values are bare (`'Work'`, the item title) — don't re-add the
 name.
 
 Page metadata is exported via `generateMetadata()`. Data loading is async in Server Components.
 
 `/projects` and `/research` were merged into `/work`; both old paths (list and
 `:slug`) 308 to their `/work` equivalents via `redirects()` in `next.config.ts`.
+`/about` was folded into the home page's About section and 308s to `/#about`.
 Keep those redirects — the old URLs are indexed.
 
 ### Content System
@@ -176,7 +176,6 @@ Components that use browser APIs or React hooks need `'use client'`. Everything 
 
 ```
 src/components/
-  about/    ← About page sections
   content/  ← ContentHeader (detail hero + abstract)
   home/     ← home-page pieces
   icons/    ← brand SVGs (GitHub, LinkedIn)
@@ -187,7 +186,7 @@ src/components/
   work/     ← WorkCard (kind-driven) and WorkList (ToggleGroup filter)
 ```
 
-`PageHeader` is the masthead for `/work` and `/about` — h1 at the same scale as
+`PageHeader` is the masthead for `/work` — h1 at the same scale as
 a detail page, optional lead, optional children (the filter row). It draws no
 backdrop of its own: the sheet is one grid on `body::before` spanning the whole
 document, and a second grid with a different origin is what made the page look

@@ -5,7 +5,15 @@ import { Github, Linkedin } from '@/components/icons/brand-icons';
 import { getAllWork } from '@/lib/work-content';
 import { languageColor } from '@/lib/languages';
 import { formatDate } from '@/lib/utils';
-import { CREDENTIALS, EMAIL, PRESS, STACK, STATUS } from '@/lib/profile';
+import {
+  CREDENTIALS,
+  EMAIL,
+  FOCUS_AREAS,
+  MATH_TOPICS,
+  PRESS,
+  STACK,
+  STATUS,
+} from '@/lib/profile';
 import { WorkCard } from '@/components/work/WorkCard';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { buttonVariants } from '@/components/ui/button';
@@ -79,7 +87,6 @@ export default async function HomePage() {
               </a>
             </div>
 
-            {/* Same mono facts row as the /about header. */}
             <p className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-muted-foreground">
               {[...CREDENTIALS, STATUS].map(fact => (
                 <span key={fact}>{fact}</span>
@@ -102,25 +109,65 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* About — the old /about page, condensed. /about 308s here. */}
+      <section id="about" className="scroll-mt-16 py-16">
+        <SectionLabel>About</SectionLabel>
+        <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+          <div className="space-y-4 text-base leading-relaxed">
+            <p>
+              I grew up in Ukraine taking computers apart to understand how they
+              work, and started coding at 13. Maths came first, though — I
+              competed in olympiads and presented at conferences from age 7, and
+              graduated from the University of Scranton in Computer Science and
+              Mathematical Sciences.
+            </p>
+            <p>
+              Most of what I know I taught myself, then sharpened in college —
+              desktop apps, backend services, mobile apps, and quantum computing
+              simulations. In maths I chased understanding of the concepts
+              rather than the mechanics, which is the part that carries over to
+              engineering.
+            </p>
+            <p>
+              In the summer of 2025 I joined a quantum computing project to find
+              out what research actually is, and about eight months later
+              presented my first results at a conference —{' '}
+              <Link
+                href="/work/noise-induced-errors-in-variational-quantum-eigensolvers"
+                className={linkVariants({
+                  underline: 'always',
+                  tone: 'primary',
+                })}
+              >
+                see the paper
+              </Link>
+              . Outside work I travel, cook, and organise outdoor trips — Death
+              Valley, and World’s End State Park in Pennsylvania.
+            </p>
+          </div>
+          <Image
+            src="/images/about-origin.webp"
+            alt="Serhii Kuzmin on the University of Scranton campus"
+            width={640}
+            height={640}
+            sizes="(max-width: 768px) 100vw, 28rem"
+            className="aspect-[4/3] w-full rounded-lg object-cover"
+          />
+        </div>
+      </section>
+
       {/* Stack */}
       <section className="py-16">
         <SectionLabel>Stack</SectionLabel>
         <dl className="space-y-6">
-          {STACK.map(group => (
+          {[
+            ...STACK,
+            { label: 'Mathematics', items: MATH_TOPICS },
+            { label: 'Interests', items: FOCUS_AREAS },
+          ].map(group => (
             <StackRow key={group.label} {...group} />
           ))}
         </dl>
-        <p className="mt-8 max-w-2xl text-subtle-foreground">
-          Research background in quantum computing — noise modelling for
-          variational eigensolvers.{' '}
-          <Link
-            href="/work/noise-induced-errors-in-variational-quantum-eigensolvers"
-            className={linkVariants({ underline: 'always', tone: 'primary' })}
-          >
-            See the paper
-          </Link>
-          .
-        </p>
       </section>
 
       {/* Work */}
@@ -191,9 +238,6 @@ export default async function HomePage() {
               <Mail className="h-4 w-4" />
               Email me
             </a>
-            <Link href="/about" className={buttonVariants()}>
-              More about me
-            </Link>
           </div>
         </div>
       </section>

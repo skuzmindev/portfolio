@@ -28,7 +28,7 @@ export const NOW = {
   href: 'https://hamsci.org',
 };
 
-/** The facts row in the /about header. */
+/** The facts row in the home hero. */
 export const CREDENTIALS = [
   'BS Computer Science & Mathematical Sciences',
   'University of Scranton',
@@ -38,7 +38,7 @@ export const CREDENTIALS = [
 /** One constant — hero, contact section, and footer all point at the same inbox. */
 export const EMAIL = 'sergeykuzmin495@gmail.com';
 
-/** Kept for the About page, where the maths background is the point. */
+/** Extra rows in the home Stack list. */
 export const MATH_TOPICS = [
   'Numerical Analysis',
   'Linear Algebra',

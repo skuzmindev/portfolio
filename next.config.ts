@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
         destination: '/work/:slug',
         permanent: true,
       },
+      // /about folded into the home page's About section.
+      { source: '/about', destination: '/#about', permanent: true },
     ];
   },
 };

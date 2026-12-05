@@ -7,7 +7,6 @@ import { cn } from '@/lib/utils';
 const pages = [
   { href: '/', label: 'Overview' },
   { href: '/work', label: 'Work' },
-  { href: '/about', label: 'About' },
 ];
 
 const externals = [

@@ -6,10 +6,7 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 
-const links = [
-  { href: '/about', label: 'About' },
-  { href: '/work', label: 'Work' },
-];
+const links = [{ href: '/work', label: 'Work' }];
 
 export function Navigation() {
   const pathname = usePathname();
