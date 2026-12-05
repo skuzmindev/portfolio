@@ -15,6 +15,7 @@ tags:
   - Reproducible experiments
 github: 'https://github.com/skuzmindev/vqe-web'
 youtubeUrl: 'https://youtu.be/sCCBytSYm5w'
+pdf: '/docs/noise-induced-errors-in-variational-quantum-eigensolvers.pdf'
 abstract: >-
   The Variational Quantum Eigensolver (VQE) is a hybrid quantum-classical
   algorithm designed to estimate ground state energies of quantum systems. While
