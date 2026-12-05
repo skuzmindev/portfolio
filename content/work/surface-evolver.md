@@ -1,6 +1,6 @@
 ---
 kind: project
-title: Surface Evolver Wrapper
+title: Surface Evolver Desktop App
 description: >-
   A desktop app for macOS and Linux that wraps Ken Brakke's
   Surface Evolver — a 190,000-line C engine for minimising constrained surface
