@@ -122,11 +122,11 @@ export default async function HomePage() {
               Mathematical Sciences.
             </p>
             <p>
-              Most of what I know I taught myself, then sharpened in college —
-              desktop apps, backend services, mobile apps, and quantum computing
-              simulations. In maths I chased understanding of the concepts
-              rather than the mechanics, which is the part that carries over to
-              engineering.
+              I build things end to end — desktop apps, backend services, mobile
+              apps, and quantum computing simulations — most of it self-taught,
+              then sharpened in college. The maths shows up as a habit:
+              understand the concept before reaching for the mechanics, which is
+              what makes hard engineering problems tractable.
             </p>
             <p>
               In the summer of 2025 I joined a quantum computing project to find
