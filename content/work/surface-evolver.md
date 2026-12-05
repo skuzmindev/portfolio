@@ -2,7 +2,7 @@
 kind: project
 title: Surface Evolver Wrapper
 description: >-
-  A native desktop app for macOS and Linux that wraps Ken Brakke's
+  A desktop app for macOS and Linux that wraps Ken Brakke's
   Surface Evolver — a 190,000-line C engine for minimising constrained surface
   energy — in a modern three-pane interface with a live WebGL viewer.
 date: '2026-08-29'
@@ -23,7 +23,7 @@ youtubeUrl: 'https://youtu.be/ypMWVkUXZn8'
 
 Surface Evolver is Ken Brakke's engine for minimising the energy of constrained surfaces — 190,000 lines of C, in continuous use by researchers since the early 1990s. It ships as a terminal program with an X11 graphics window, which is a hard sell in 2026 even for the people who depend on it.
 
-This project wraps that engine in a native desktop application for macOS and Linux: a syntax-highlighted datafile editor, a command log, and a live WebGL viewer. The engine's own command language is preserved verbatim — nothing was taken away. Installers ship for both platforms, so end users need no compiler, no X11, and no build step. Windows was dropped: its native build crashed on every recoverable engine error.
+This project wraps that engine in a desktop application for macOS and Linux: a syntax-highlighted datafile editor, a command log, and a live WebGL viewer. The engine's own command language is preserved verbatim — nothing was taken away. Installers ship for both platforms, so end users need no compiler, no X11, and no build step. Windows was dropped: its native build crashed on every recoverable engine error.
 
 # What the desktop app adds
 
