@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { badgeVariants } from '@/components/ui/badge';
 import { SectionLabel } from '@/components/ui/SectionLabel';
+import { NowFact } from '@/components/ui/NowFact';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { CREDENTIALS, FOCUS_AREAS, MATH_TOPICS } from '@/lib/profile';
 
@@ -10,7 +11,7 @@ export function About() {
       <PageHeader
         title="About"
         lead="I grew up in Ukraine, started programming at 13, and now write backend and systems software. The short version is that maths came first and the code followed."
-        facts={CREDENTIALS}
+        facts={[...CREDENTIALS, <NowFact key="now" />]}
       />
 
       <Band

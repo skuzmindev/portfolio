@@ -10,6 +10,7 @@ import { WorkCard } from '@/components/work/WorkCard';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { buttonVariants } from '@/components/ui/button';
 import { linkVariants } from '@/components/ui/link-variants';
+import { NowFact } from '@/components/ui/NowFact';
 
 export default async function HomePage() {
   // Already ordered by date desc in the query.
@@ -83,6 +84,9 @@ export default async function HomePage() {
               {[...CREDENTIALS, STATUS].map(fact => (
                 <span key={fact}>{fact}</span>
               ))}
+              <span>
+                <NowFact />
+              </span>
             </p>
           </div>
 

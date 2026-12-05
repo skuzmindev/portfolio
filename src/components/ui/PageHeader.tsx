@@ -12,7 +12,7 @@ export function PageHeader({
   title: string;
   lead?: string;
   /** Scannable orientation, in the same mono voice as a detail page's facts line. */
-  facts?: string[];
+  facts?: React.ReactNode[];
   children?: React.ReactNode;
 }) {
   return (
@@ -30,8 +30,8 @@ export function PageHeader({
       {/* Same treatment as the facts line on a work detail page. */}
       {facts && facts.length > 0 && (
         <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-muted-foreground">
-          {facts.map(fact => (
-            <span key={fact}>{fact}</span>
+          {facts.map((fact, i) => (
+            <span key={i}>{fact}</span>
           ))}
         </p>
       )}
