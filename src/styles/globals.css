@@ -41,8 +41,8 @@
 
   /*
    * The drawing module. Every vertical rhythm on the page is a multiple of
-   * this, and the sheet's grid is ruled at exactly this pitch, so rules and
-   * section labels land on its lines instead of floating over them.
+   * this, and the sheet's dot grid is set at exactly this pitch, so rules and
+   * section labels land on its points instead of floating between them.
    */
   --module: 2rem;
 }
@@ -89,9 +89,10 @@
  * it can be animated on load. Two grids with different origins cannot align.
  * It scrolls with the content, because paper does.
  *
- * The grid and the rules have to sit in different visual registers or the eye
- * reads every divider as a stray grid line. At 3% of the foreground against
- * `--border`, a rule is 1.57x the grid's contrast in light and 2.44x in dark.
+ * Dots at the intersections, not ruled lines. Ruled lines at a 2rem pitch cut
+ * through prose at a different height on every line (line-height is not the
+ * module), and the eye read every divider as a stray grid line. Points carry
+ * the module without competing with text or rules.
  */
 body {
   position: relative;
@@ -103,10 +104,12 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  --grid-line: color-mix(in oklch, var(--foreground) 3%, transparent);
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  --grid-dot: color-mix(in oklch, var(--foreground) 14%, transparent);
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    var(--grid-dot) 1px,
+    transparent 1.5px
+  );
   background-size: var(--module) var(--module);
 }
 

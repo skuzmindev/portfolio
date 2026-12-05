@@ -98,8 +98,8 @@ The dark `primary` is a hand-solved value, not a pick: the most saturated
 in-gamut chroma at the lightness holding primary-as-text at 5.6:1 on the
 background. The light half is solved the same way at 6.5:1.
 
-The sheet is one grid on `body::before`, ruled at `--module` (2rem) across the
-whole document. Structural rhythm — section padding, nav height, the rule under
+The sheet is one dot grid on `body::before`, pitched at `--module` (2rem) across
+the whole document. Structural rhythm — section padding, nav height, the rule under
 a section label — is a multiple of that module; intra-section spacing is
 typographic and deliberately is not. Do not add a second grid: two with
 different origins cannot align.
@@ -138,10 +138,10 @@ Hover and active mix toward `--foreground`, never toward black: one
 expression for both themes, and contrast always increases. Mixing black is
 right in light and backwards in dark.
 
-`--border` and the sheet's grid line must stay in different visual registers.
-They were both 1px and 1.26:1 apart once, and every section divider read as a
-stray grid line. Separation is now 1.57x light / 2.46x dark — darken one and
-you must re-check the other.
+The sheet is dots, not ruled lines — don't go back. Ruled lines at the 2rem
+pitch cut through prose at a different height on every line, and every
+`--border` divider read as a stray grid line. Dots keep the module without
+competing with text or rules.
 
 Components live in `src/components/ui/` as cva variants:
 
