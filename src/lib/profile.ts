@@ -38,7 +38,7 @@ export const CREDENTIALS = [
 /** One constant — hero, contact section, and footer all point at the same inbox. */
 export const EMAIL = 'sergeykuzmin495@gmail.com';
 
-/** Extra rows in the home Stack list. */
+/** Extra rows in the home Background list. */
 export const MATH_TOPICS = [
   'Numerical Analysis',
   'Linear Algebra',
