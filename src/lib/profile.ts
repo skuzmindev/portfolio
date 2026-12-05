@@ -5,7 +5,7 @@
 export const STACK: { label: string; items: string[]; dots?: boolean }[] = [
   {
     label: 'Languages',
-    items: ['Python', 'C++', 'C', 'Java', 'TypeScript', 'SQL'],
+    items: ['Python', 'C++', 'C', 'TypeScript', 'SQL'],
     dots: true,
   },
   {
