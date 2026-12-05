@@ -6,10 +6,11 @@ import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 /**
- * One segment of the /work filter. The -1px margin collapses neighbouring
- * borders into one hairline; the focus z-index keeps a focused item's ring from
- * being clipped by the next one. `rounded-none` must come after the button's
- * `rounded-lg` for tailwind-merge to drop it.
+ * One pill of the /work filter. Unpressed pills keep a hairline border and the
+ * page fill so they still read as pills (and cover the sheet's dots); the
+ * pressed one takes the primary fill, so the selection is the strongest mark
+ * in the row. Overrides come after the button classes so tailwind-merge drops
+ * `rounded-lg` and the ghost's transparency.
  */
 export function ToggleGroupItem({
   className,
@@ -19,9 +20,9 @@ export function ToggleGroupItem({
   return (
     <TogglePrimitive
       className={cn(
-        buttonVariants({ variant: pressed ? 'default' : 'ghost' }),
-        'rounded-none first:rounded-l-lg last:rounded-r-lg -ml-px first:ml-0 focus:z-1',
-        'gap-2',
+        buttonVariants({ variant: pressed ? 'primary' : 'ghost' }),
+        'rounded-full',
+        !pressed && 'border-border bg-background',
         className
       )}
       {...props}

@@ -36,10 +36,10 @@ export function WorkList({ items }: { items: WorkSummary[] }) {
         lead="Projects and research papers, newest first."
       >
         {/*
-          A segmented control, not tabs: there is no panel to switch between,
-          only one list that filters in place. The pressed item keeps the
-          default button fill while the rest go ghost, so both states sit at
-          full foreground and need no contrast patching.
+          Filter pills, not tabs: there is no panel to switch between, only
+          one list that filters in place. The pressed pill takes the primary
+          fill while the rest stay outlined; both are existing button
+          variants, so their contrast is already solved.
 
           Base UI supplies roving arrow-key focus and `data-pressed`.
           Deselecting is ignored: this is a filter, so something is always
@@ -51,7 +51,7 @@ export function WorkList({ items }: { items: WorkSummary[] }) {
           onValueChange={next => {
             if (next.length > 0) setFilter(next[0] as Filter);
           }}
-          className="mt-8 inline-flex items-stretch"
+          className="mt-8 flex flex-wrap gap-1.5"
         >
           {FILTERS.map(option => (
             <ToggleGroupItem
