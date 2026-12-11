@@ -13,7 +13,6 @@ export function Navigation() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-      {/* 64px = two modules, so the content below starts on a grid line. */}
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-6">
         <Link
           href="/"

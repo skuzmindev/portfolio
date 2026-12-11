@@ -38,13 +38,6 @@
 
   --border: light-dark(oklch(82% 0.012 245), oklch(50% 0.022 245));
   --ring: var(--primary-value);
-
-  /*
-   * The drawing module. Every vertical rhythm on the page is a multiple of
-   * this, and the sheet's dot grid is set at exactly this pitch, so rules and
-   * section labels land on its points instead of floating between them.
-   */
-  --module: 2rem;
 }
 
 .light {
@@ -82,57 +75,7 @@
   }
 }
 
-/*
- * The sheet.
- *
- * Exactly one grid, drawn on a pseudo-element that spans the whole document so
- * it can be animated on load. Two grids with different origins cannot align.
- * It scrolls with the content, because paper does.
- *
- * Dots at the intersections, not ruled lines. Ruled lines at a 2rem pitch cut
- * through prose at a different height on every line (line-height is not the
- * module), and the eye read every divider as a stray grid line. Points carry
- * the module without competing with text or rules.
- */
-body {
-  position: relative;
-}
-
-body::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  --grid-dot: color-mix(in oklch, var(--foreground) 14%, transparent);
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    var(--grid-dot) 1px,
-    transparent 1.5px
-  );
-  background-size: var(--module) var(--module);
-}
-
-/* The sheet is full-bleed, which would otherwise let it widen the page. */
-html {
-  overflow-x: clip;
-}
-
-/*
- * On first load the sheet fades in under the content. Only the grid animates;
- * the copy and the portrait paint immediately, so this cannot delay LCP.
- */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes sheet-in {
-    from {
-      opacity: 0;
-    }
-  }
-
-  body::before {
-    animation: sheet-in 600ms ease-out both;
-  }
-
   html {
     scroll-behavior: smooth;
   }

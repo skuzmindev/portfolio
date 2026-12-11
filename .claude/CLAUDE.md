@@ -98,11 +98,8 @@ The dark `primary` is a hand-solved value, not a pick: the most saturated
 in-gamut chroma at the lightness holding primary-as-text at 5.6:1 on the
 background. The light half is solved the same way at 6.5:1.
 
-The sheet is one dot grid on `body::before`, pitched at `--module` (2rem) across
-the whole document. Structural rhythm — section padding, nav height, the rule under
-a section label — is a multiple of that module; intra-section spacing is
-typographic and deliberately is not. Do not add a second grid: two with
-different origins cannot align.
+The page background is plain `background`. The dot grid that used to sit on
+`body::before` (and its `--module` token) was removed on 2026-12-11.
 
 `color-scheme` is the theme switch: `:root` is `light dark` (system decides),
 and `.light` / `.dark` pin it. It also stops the browser painting scrollbars,
@@ -138,11 +135,6 @@ honestly for.
 Hover and active mix toward `--foreground`, never toward black: one
 expression for both themes, and contrast always increases. Mixing black is
 right in light and backwards in dark.
-
-The sheet is dots, not ruled lines — don't go back. Ruled lines at the 2rem
-pitch cut through prose at a different height on every line, and every
-`--border` divider read as a stray grid line. Dots keep the module without
-competing with text or rules.
 
 Components live in `src/components/ui/` as cva variants:
 
@@ -188,9 +180,7 @@ src/components/
 
 `PageHeader` is the masthead for `/work` — h1 at the same scale as
 a detail page, optional lead, optional children (the filter row). It draws no
-backdrop of its own: the sheet is one grid on `body::before` spanning the whole
-document, and a second grid with a different origin is what made the page look
-like it had two.
+backdrop of its own.
 
 `WorkCard` renders both kinds — icon, subtitle line, and meta links branch on `item.kind`. Don't add a second card component; extend this one.
 
