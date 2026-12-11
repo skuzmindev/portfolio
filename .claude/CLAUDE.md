@@ -101,6 +101,15 @@ background. The light half is solved the same way at 6.5:1.
 The page background is plain `background`. The dot grid that used to sit on
 `body::before` (and its `--module` token) was removed on 2026-12-11.
 
+The one decoration is the home hero's line drawing,
+[HeroCircuit](../src/components/home/HeroCircuit.tsx): an outline circuit trace
+running computer → chip → gear → Bloch sphere, in a tone between `--border`
+and `--foreground`, drawn on once at load (static under reduced motion). From
+`xl` it frames the hero from the side margins in hero-box pixels — if the
+hero's copy or padding changes height, re-check the bottom trace. Below `xl`
+there are no margins, so `HeroCircuitStrip` sets the same motifs in a row under
+the copy. Every other page stays plain.
+
 `color-scheme` is the theme switch: `:root` is `light dark` (system decides),
 and `.light` / `.dark` pin it. It also stops the browser painting scrollbars,
 form controls and the canvas in the wrong mode. Tailwind's Lightning CSS
@@ -169,7 +178,7 @@ Components that use browser APIs or React hooks need `'use client'`. Everything 
 ```
 src/components/
   content/  ← ContentHeader (detail hero + abstract)
-  home/     ← home-page pieces
+  home/     ← home-page pieces (HeroCircuit)
   icons/    ← brand SVGs (GitHub, LinkedIn)
   layout/   ← Navigation and Footer
   mdx/      ← MDXContent renderer (react-markdown, Server Component)

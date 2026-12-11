@@ -19,6 +19,7 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
 import { buttonVariants } from '@/components/ui/button';
 import { linkVariants } from '@/components/ui/link-variants';
 import { NowFact } from '@/components/ui/NowFact';
+import { HeroCircuit, HeroCircuitStrip } from '@/components/home/HeroCircuit';
 
 export default async function HomePage() {
   // Already ordered by date desc in the query.
@@ -28,6 +29,7 @@ export default async function HomePage() {
     <>
       {/* Hero */}
       <section className="relative isolate pt-16 pb-16 md:pt-24">
+        <HeroCircuit />
         <div className="flex flex-col items-center gap-8 md:flex-row md:items-center md:justify-between md:gap-12">
           <div className="max-w-2xl">
             <h1 className="text-4xl font-semibold tracking-tight text-balance md:text-5xl">
@@ -107,6 +109,7 @@ export default async function HomePage() {
             className="h-56 w-56 shrink-0 rounded-full border border-border object-cover md:h-72 md:w-72"
           />
         </div>
+        <HeroCircuitStrip className="mx-auto mt-12 md:mx-0 xl:hidden" />
       </section>
 
       {/* About — the old /about page, condensed. /about 308s here. */}

@@ -75,8 +75,39 @@
   }
 }
 
+/* The hero's line drawing reaches into the side margins; never let it widen the page. */
+html {
+  overflow-x: clip;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  /*
+   * The hero's line drawing (HeroCircuit) draws itself on once, group by group.
+   * Strokes use pathLength=1, so a dash of 1 is the whole shape. Fills, text
+   * and dashed strokes cannot be drawn that way, so they fade instead.
+   */
+  .circuit-draw > :not(text, .circuit-fade) {
+    stroke-dasharray: 1;
+    animation: circuit-draw var(--dur) ease-out var(--delay) both;
+  }
+
+  .circuit-draw > :is(text, .circuit-fade) {
+    animation: circuit-fade var(--dur) ease-out var(--delay) both;
+  }
+
+  @keyframes circuit-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes circuit-fade {
+    from {
+      opacity: 0;
+    }
   }
 }
