@@ -35,15 +35,15 @@ export default async function HomePage() {
               Serhii Kuzmin
             </h1>
             {/* One positioning line, then one paragraph that adds to it. */}
-            <p className="mt-3 text-xl md:text-2xl">
+            <p className="mt-3 text-xl text-balance md:text-2xl">
               Software engineer — backend, systems, and quantitative
               development.
             </p>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
               I write server-side services in Python, work close to the machine
-              in C and C++, and build the UIs on top in TypeScript and React. My
-              main focus is on backend and low latency systems.
+              in C and C++ where latency matters, and build the UIs on top in
+              TypeScript and React.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-2">
@@ -114,47 +114,37 @@ export default async function HomePage() {
       {/* About — the old /about page, condensed. /about 308s here. */}
       <section id="about" className="scroll-mt-16 py-16">
         <SectionLabel>About</SectionLabel>
-        <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
-          <div className="space-y-4 text-base leading-relaxed">
-            <p>
-              I grew up in Ukraine taking computers apart to understand how they
-              work, and started coding at 13. Maths came first, though — I
-              competed in olympiads and presented at conferences from age 7, and
-              graduated from the University of Scranton in Computer Science and
-              Mathematical Sciences.
-            </p>
-            <p>
-              I build things end to end — desktop apps, backend services, mobile
-              apps, and quantum computing simulations — most of it self-taught,
-              then sharpened in college. The maths shows up as a habit:
-              understand the concept before reaching for the mechanics, which is
-              what makes hard engineering problems tractable.
-            </p>
-            <p>
-              In the summer of 2025 I joined a quantum computing project to find
-              out what research actually is, and about eight months later
-              presented my first results at a conference —{' '}
-              <Link
-                href="/work/noise-induced-errors-in-variational-quantum-eigensolvers"
-                className={linkVariants({
-                  underline: 'always',
-                  tone: 'primary',
-                })}
-              >
-                see the paper
-              </Link>
-              . Outside work I travel, cook, and organise outdoor trips — Death
-              Valley, and World’s End State Park in Pennsylvania.
-            </p>
-          </div>
-          <Image
-            src="/images/about-origin.webp"
-            alt="Serhii Kuzmin on the University of Scranton campus"
-            width={640}
-            height={640}
-            sizes="(max-width: 768px) 100vw, 28rem"
-            className="aspect-[4/3] w-full rounded-lg object-cover"
-          />
+        <div className="max-w-2xl space-y-4 text-base leading-relaxed">
+          <p>
+            I grew up in Ukraine taking computers apart to understand how they
+            work, and started coding at 13. Maths came first, though — I
+            competed in olympiads and presented at conferences from age 7, and
+            graduated from the University of Scranton in Computer Science and
+            Mathematical Sciences.
+          </p>
+          <p>
+            I build things end to end — desktop apps, backend services, mobile
+            apps, and quantum computing simulations — most of it self-taught,
+            then sharpened in college. The maths shows up as a habit: understand
+            the concept before reaching for the mechanics, which is what makes
+            hard engineering problems tractable.
+          </p>
+          <p>
+            In the summer of 2025 I joined a quantum computing project to find
+            out what research actually is, and about eight months later
+            presented my first results at a conference —{' '}
+            <Link
+              href="/work/noise-induced-errors-in-variational-quantum-eigensolvers"
+              className={linkVariants({
+                underline: 'always',
+                tone: 'primary',
+              })}
+            >
+              see the paper
+            </Link>
+            . Outside work I travel, cook, and organise outdoor trips — Death
+            Valley, and World’s End State Park in Pennsylvania.
+          </p>
         </div>
       </section>
 
@@ -229,7 +219,7 @@ export default async function HomePage() {
         <SectionLabel>Contact</SectionLabel>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-md text-base leading-relaxed text-muted-foreground">
-            Open to backend, systems, and platform engineering roles. The
+            Open to backend, systems, and quantitative development roles. The
             fastest way to reach me is email.
           </p>
           <div className="flex flex-wrap gap-2">

@@ -86,7 +86,8 @@ function gearPath({ teeth, tip, root }: typeof GEAR) {
 function Gear() {
   return (
     <>
-      <path pathLength={1} d={gearPath(GEAR)} />
+      {/* Filled so the wide layout's drop line can run up behind it. */}
+      <path pathLength={1} d={gearPath(GEAR)} fill="var(--background)" />
       <circle pathLength={1} r={13} />
       <circle pathLength={1} r={4} />
     </>
@@ -176,47 +177,67 @@ const svgProps = {
  * right (max-w-5xl less padding), so the motifs sit in the side margins and the
  * trace in the empty bands above and below the copy. That box is fixed from lg
  * up, but the margins are only wide enough (152px) from xl, hence `xl:block`.
+ *
+ * Two SVGs so the drawing follows the hero's height: the top one is pinned to
+ * the hero's top, the bottom run and sphere to its bottom. The bottom trace
+ * starts with a long drop that runs up behind the (filled) gear, so the two
+ * meet for any hero height from ~440px to ~630px — re-check outside that.
+ * Each needs a fixed viewBox: Chrome ignores pathLength dashes without one.
  */
+const wide = 'pointer-events-none absolute -left-38 -z-10 hidden xl:block';
+
 export function HeroCircuit() {
   return (
-    <svg
-      {...svgProps}
-      width={1280}
-      height={530}
-      viewBox="-152 0 1280 530"
-      strokeWidth={1.25}
-      className="pointer-events-none absolute top-0 -left-38 -z-10 hidden xl:block"
-    >
-      <Part x={-88} y={150} style={T.computer}>
-        <Computer />
-      </Part>
-      <g className="circuit-draw" style={T.trace1}>
-        <path
-          pathLength={1}
-          d="M -88 110 V 56 L -72 40 H 600 L 616 24 H 1048 L 1064 40 V 98"
-        />
-        <Via x={820} y={24} />
-      </g>
-      <Part x={1064} y={140} style={T.chip}>
-        <Chip />
-      </Part>
-      <g className="circuit-draw" style={T.trace2}>
-        <path pathLength={1} d="M 1064 182 V 290" />
-      </g>
-      <Part x={1064} y={330} style={T.gear}>
-        <Gear />
-      </Part>
-      <g className="circuit-draw" style={T.trace3}>
-        <path
-          pathLength={1}
-          d="M 1064 370 V 490 L 1048 506 H 340 L 324 522 H -72 L -88 506 V 430"
-        />
-        <Via x={520} y={506} />
-      </g>
-      <Part x={-88} y={386} style={T.sphere}>
-        <BlochSphere />
-      </Part>
-    </svg>
+    <>
+      {/* First, so the top SVG's filled gear paints over its drop line. */}
+      <svg
+        {...svgProps}
+        width={1280}
+        height={260}
+        viewBox="-152 0 1280 260"
+        strokeWidth={1.25}
+        className={cn(wide, 'bottom-0')}
+      >
+        <g className="circuit-draw" style={T.trace3}>
+          <path
+            pathLength={1}
+            d="M 1064 0 V 220 L 1048 236 H 340 L 324 252 H -72 L -88 236 V 160"
+          />
+          <Via x={520} y={236} />
+        </g>
+        <Part x={-88} y={116} style={T.sphere}>
+          <BlochSphere />
+        </Part>
+      </svg>
+      <svg
+        {...svgProps}
+        width={1280}
+        height={380}
+        viewBox="-152 0 1280 380"
+        strokeWidth={1.25}
+        className={cn(wide, 'top-0')}
+      >
+        <Part x={-88} y={150} style={T.computer}>
+          <Computer />
+        </Part>
+        <g className="circuit-draw" style={T.trace1}>
+          <path
+            pathLength={1}
+            d="M -88 110 V 56 L -72 40 H 600 L 616 24 H 1048 L 1064 40 V 98"
+          />
+          <Via x={820} y={24} />
+        </g>
+        <Part x={1064} y={140} style={T.chip}>
+          <Chip />
+        </Part>
+        <g className="circuit-draw" style={T.trace2}>
+          <path pathLength={1} d="M 1064 182 V 290" />
+        </g>
+        <Part x={1064} y={330} style={T.gear}>
+          <Gear />
+        </Part>
+      </svg>
+    </>
   );
 }
 

@@ -105,8 +105,9 @@ The one decoration is the home hero's line drawing,
 [HeroCircuit](../src/components/home/HeroCircuit.tsx): an outline circuit trace
 running computer → chip → gear → Bloch sphere, in a tone between `--border`
 and `--foreground`, drawn on once at load (static under reduced motion). From
-`xl` it frames the hero from the side margins in hero-box pixels — if the
-hero's copy or padding changes height, re-check the bottom trace. Below `xl`
+`xl` it frames the hero from the side margins in hero-box pixels: one SVG
+pinned to the hero's top, one to its bottom, so it follows the hero's height
+between roughly 440px and 630px. Below `xl`
 there are no margins, so `HeroCircuitStrip` sets the same motifs in a row under
 the copy. Every other page stays plain.
 
