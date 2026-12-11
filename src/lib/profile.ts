@@ -18,9 +18,6 @@ export const STACK: { label: string; items: string[]; dots?: boolean }[] = [
   },
 ];
 
-/** Availability is the one field that changes; it lives beside the rest. */
-export const STATUS = 'Available for hire';
-
 /** Current role. Point `href` at /work/<slug> once the HamSCI write-up lands. */
 export const NOW = {
   role: 'Post-baccalaureate Research Assistant',

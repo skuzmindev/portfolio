@@ -182,8 +182,8 @@ export function HeroCircuit() {
     <svg
       {...svgProps}
       width={1280}
-      height={554}
-      viewBox="-152 0 1280 554"
+      height={530}
+      viewBox="-152 0 1280 530"
       strokeWidth={1.25}
       className="pointer-events-none absolute top-0 -left-38 -z-10 hidden xl:block"
     >
@@ -209,11 +209,11 @@ export function HeroCircuit() {
       <g className="circuit-draw" style={T.trace3}>
         <path
           pathLength={1}
-          d="M 1064 370 V 514 L 1048 530 H 340 L 324 546 H -72 L -88 530 V 454"
+          d="M 1064 370 V 490 L 1048 506 H 340 L 324 522 H -72 L -88 506 V 430"
         />
-        <Via x={520} y={530} />
+        <Via x={520} y={506} />
       </g>
-      <Part x={-88} y={410} style={T.sphere}>
+      <Part x={-88} y={386} style={T.sphere}>
         <BlochSphere />
       </Part>
     </svg>

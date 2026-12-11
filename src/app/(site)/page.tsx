@@ -12,7 +12,6 @@ import {
   MATH_TOPICS,
   PRESS,
   STACK,
-  STATUS,
 } from '@/lib/profile';
 import { WorkCard } from '@/components/work/WorkCard';
 import { SectionLabel } from '@/components/ui/SectionLabel';
@@ -90,7 +89,7 @@ export default async function HomePage() {
             </div>
 
             <p className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-muted-foreground">
-              {[...CREDENTIALS, STATUS].map(fact => (
+              {CREDENTIALS.map(fact => (
                 <span key={fact}>{fact}</span>
               ))}
               <span>
