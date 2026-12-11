@@ -10,6 +10,8 @@ import { cn } from '@/lib/utils';
 
 /* Between --border and --foreground: clearly visible, still quieter than text. */
 const INK = 'color-mix(in oklch, var(--border) 70%, var(--foreground))';
+/* The wide layout's long runs frame the hero, so they sit a step lighter. */
+const INK_SOFT = 'color-mix(in oklch, var(--border) 85%, var(--foreground))';
 
 /** Each group draws on in turn; see `.circuit-draw` in globals.css. */
 const at = (delay: number, dur: number) =>
@@ -196,6 +198,7 @@ export function HeroCircuit() {
         height={260}
         viewBox="-152 0 1280 260"
         strokeWidth={1.25}
+        stroke={INK_SOFT}
         className={cn(wide, 'bottom-0')}
       >
         <g className="circuit-draw" style={T.trace3}>
@@ -215,6 +218,7 @@ export function HeroCircuit() {
         height={380}
         viewBox="-152 0 1280 380"
         strokeWidth={1.25}
+        stroke={INK_SOFT}
         className={cn(wide, 'top-0')}
       >
         <Part x={-88} y={150} style={T.computer}>
@@ -223,9 +227,9 @@ export function HeroCircuit() {
         <g className="circuit-draw" style={T.trace1}>
           <path
             pathLength={1}
-            d="M -88 110 V 56 L -72 40 H 600 L 616 24 H 1048 L 1064 40 V 98"
+            d="M -88 110 V 56 L -72 40 H 600 L 616 56 H 1048 L 1064 72 V 98"
           />
-          <Via x={820} y={24} />
+          <Via x={820} y={56} />
         </g>
         <Part x={1064} y={140} style={T.chip}>
           <Chip />

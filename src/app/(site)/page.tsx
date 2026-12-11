@@ -88,7 +88,7 @@ export default async function HomePage() {
               </a>
             </div>
 
-            <p className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-muted-foreground">
+            <p className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted-foreground">
               {CREDENTIALS.map(fact => (
                 <span key={fact}>{fact}</span>
               ))}
@@ -112,7 +112,7 @@ export default async function HomePage() {
       </section>
 
       {/* About — the old /about page, condensed. /about 308s here. */}
-      <section id="about" className="scroll-mt-16 py-16">
+      <section id="about" className="scroll-mt-16 py-12">
         <SectionLabel>About</SectionLabel>
         <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
           <div className="space-y-4 text-base leading-relaxed">
@@ -159,7 +159,7 @@ export default async function HomePage() {
       </section>
 
       {/* Background */}
-      <section className="py-16">
+      <section className="py-12">
         <SectionLabel>Background</SectionLabel>
         <dl className="space-y-6">
           {[
@@ -173,7 +173,7 @@ export default async function HomePage() {
       </section>
 
       {/* Work */}
-      <section className="py-16">
+      <section className="py-12">
         <SectionLabel href="/work" linkLabel="All work">
           Recent work
         </SectionLabel>
@@ -185,7 +185,7 @@ export default async function HomePage() {
       </section>
 
       {/* Press */}
-      <section className="py-16">
+      <section className="py-12">
         <SectionLabel>Press</SectionLabel>
         <p className="mb-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
           In August 2022 I left Ukraine to start my degree at the University of
@@ -225,7 +225,7 @@ export default async function HomePage() {
       </section>
 
       {/* Contact */}
-      <section className="py-16">
+      <section className="py-12">
         <SectionLabel>Contact</SectionLabel>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-md text-base leading-relaxed text-muted-foreground">

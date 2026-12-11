@@ -28,9 +28,9 @@ This project wraps that engine in a desktop application for macOS and Linux: a s
 # What the desktop app adds
 
 - **A live WebGL viewer** — Three.js rendering with solid, wireframe and X-ray modes, native per-element colors, orbit controls and auto-fit camera. The original offers a basic X11/OpenGL window that many users never get working.
-- **Correct periodic (torus) rendering.** Foam and crystal models wrap around a periodic cell. A new C accessor exposes the engine's per-edge wrap codes so wrapped edges are hidden rather than drawn as long lines across the view — 103 of 368 edges in `phelanc.fe`. Non-destructive, unlike the engine's own `detorus`.
+- **Correct periodic (torus) rendering** — Foam and crystal models wrap around a periodic cell. A new C accessor exposes the engine's per-edge wrap codes so wrapped edges are hidden rather than drawn as long lines across the view — 103 of 368 edges in `phelanc.fe`. Non-destructive, unlike the engine's own `detorus`.
 - **One-click topology operations** — refine, equiangulate, vertex-average and pop, each reporting element deltas, named topology counters and ΔE where the engine prints raw text you have to parse by eye. Vertices are click-inspectable for id, coordinates and constraints.
-- **A real Stop button**, crash isolation, and session auto-restore. Cancelling kills the worker rather than the app, and the surface is snapshotted after every mutating command, so your _evolved_ state comes back after a restart. In the original, Ctrl-C takes the whole program down with your surface.
+- **A real Stop button, crash isolation and session auto-restore** — Cancelling kills the worker rather than the app, and the surface is snapshotted after every mutating command, so your _evolved_ state comes back after a restart. In the original, Ctrl-C takes the whole program down with your surface.
 
 # Challenges and learnings
 

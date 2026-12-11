@@ -5,7 +5,7 @@ import { linkVariants } from '@/components/ui/link-variants';
 import { cn } from '@/lib/utils';
 
 const pages = [
-  { href: '/', label: 'Overview' },
+  { href: '/', label: 'Home' },
   { href: '/work', label: 'Work' },
 ];
 
