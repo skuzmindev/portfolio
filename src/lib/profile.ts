@@ -52,7 +52,6 @@ export const MATH_TOPICS = [
 export const FOCUS_AREAS = [
   'Quantum Computing',
   'Quantitative Development',
-  'Quantitative Research',
   'Artificial Intelligence',
   'Systems Engineering',
   'Computer Architecture',
