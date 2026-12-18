@@ -1,13 +1,7 @@
-import Link from 'next/link';
 import { Github, Linkedin } from '@/components/icons/brand-icons';
 import { EMAIL } from '@/lib/profile';
 import { linkVariants } from '@/components/ui/link-variants';
 import { cn } from '@/lib/utils';
-
-const pages = [
-  { href: '/', label: 'Home' },
-  { href: '/#work', label: 'Work' },
-];
 
 const externals = [
   { href: 'https://github.com/skuzmindev', label: 'GitHub', Icon: Github },
@@ -25,28 +19,10 @@ const externals = [
 export function Footer() {
   return (
     <footer className="mt-auto border-t border-border bg-background py-8">
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-6 text-sm text-muted-foreground lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-8">
-        <span className="lg:justify-self-start">
-          © {new Date().getFullYear()} Serhii Kuzmin
-        </span>
+      <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-6 text-sm text-muted-foreground lg:flex-row lg:justify-between lg:gap-8">
+        <span>© {new Date().getFullYear()} Serhii Kuzmin</span>
 
-        <nav aria-label="Footer" className="lg:justify-self-center">
-          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            {pages.map(page => {
-              // Hash links stay plain <a>: Next ignores a click to the hash already in the URL.
-              const Anchor = page.href.includes('#') ? 'a' : Link;
-              return (
-                <li key={page.href}>
-                  <Anchor href={page.href} className={linkVariants()}>
-                    {page.label}
-                  </Anchor>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 lg:justify-self-end">
+        <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
           {externals.map(({ href, label, Icon }) => (
             <li key={href}>
               <a
