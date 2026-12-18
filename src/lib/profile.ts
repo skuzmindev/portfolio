@@ -38,8 +38,7 @@ export const GITHUB_URL = 'https://github.com/skuzmindev';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/skuzmin-dev';
 
 /** The positioning line: hero, share image and the site description. */
-export const TAGLINE =
-  'Software engineer — backend, systems, and quantitative development.';
+export const TAGLINE = 'Software engineer — backend and systems.';
 
 /** Extra rows in the home Background list. */
 export const MATH_TOPICS = [

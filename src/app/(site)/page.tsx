@@ -227,8 +227,7 @@ export default async function HomePage() {
         <SectionLabel>Contact</SectionLabel>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-md text-base leading-relaxed text-muted-foreground">
-            Open to backend, systems, and quantitative development roles. The
-            fastest way to reach me is email.
+            Open to Collaboration
           </p>
           <div className="flex flex-wrap gap-2">
             <a

@@ -57,18 +57,11 @@ export default function OpengraphImage() {
       <div
         style={{
           display: 'flex',
-          gap: 28,
           fontSize: 24,
           color: 'rgba(248, 248, 242, 0.6)',
         }}
       >
-        <span>C</span>
-        <span>·</span>
-        <span>Python</span>
-        <span>·</span>
-        <span>TypeScript</span>
-        <span>·</span>
-        <span>Quantum computing research</span>
+        Software engineering
       </div>
     </div>,
     size
