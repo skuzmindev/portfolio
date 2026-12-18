@@ -7,8 +7,14 @@ import { badgeVariants } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { languageColor } from '@/lib/languages';
 import { formatDate } from '@/lib/utils';
-import { statusLabel } from '@/lib/work-status';
+import { STATUS_BADGE, statusLabel } from '@/lib/work-status';
 import type { WorkItem } from '@/lib/work-content';
+
+const STATUS_TEXT = {
+  done: 'text-(--status-done)',
+  active: 'text-(--status-active)',
+  ghost: '',
+} as const;
 
 export function ContentHeader({ item }: { item: WorkItem }) {
   const [language, ...topics] = item.tags;
@@ -67,7 +73,10 @@ export function ContentHeader({ item }: { item: WorkItem }) {
               {language}
             </span>
           )}
-          <span>{statusLabel(item.status)}</span>
+          {/* Text, not a badge: the facts row stays one mono line. Same colour as the card's badge. */}
+          <span className={STATUS_TEXT[STATUS_BADGE[item.status]]}>
+            {statusLabel(item.status)}
+          </span>
           <time dateTime={item.date}>{formatDate(item.date)}</time>
           {item.journal && <span>{item.journal}</span>}
           {item.conference && <span>{item.conference}</span>}

@@ -68,7 +68,7 @@ with `description` — that is the whole list. Every field above is parsed by
 companion web app that way — and a project could carry a `pdf`. Treat the split
 above as editorial convention, not a schema.
 
-`status` carries all eight values; `STATUS_BY_KIND` / `statusLabel()` live in [src/lib/work-status.ts](../src/lib/work-status.ts). Nothing validates frontmatter at build time — `toStatus()` falls back when a status is missing or illegal for its kind, which is the only guarantee the old Sanity schema enforced.
+`status` carries all eight values; `STATUS_BY_KIND` / `statusLabel()` / `STATUS_BADGE` (its card badge colour) live in [src/lib/work-status.ts](../src/lib/work-status.ts). Nothing validates frontmatter at build time — `toStatus()` falls back when a status is missing or illegal for its kind, which is the only guarantee the old Sanity schema enforced.
 
 **Quote the `date`** in frontmatter. Unquoted, YAML parses it to a `Date` and the local offset can shift it a day; `toDate()` normalises that defensively, but quoting is the intent. Prose fields (`description`, `abstract`) render as one paragraph, so keep them unwrapped on a single logical line.
 
@@ -154,7 +154,9 @@ Components live in `src/components/ui/` as cva variants:
   `md` | `icon-sm`). No component: apply `buttonVariants()` directly to
   `<button>`, `<a>` or `<Link>`. `md` is for the hero's two real actions
   only — the rest of the site is deliberately dense at `sm`.
-- `badge.tsx` — `Badge` / `badgeVariants` (`ghost` | `soft`)
+- `badge.tsx` — `Badge` / `badgeVariants` (`ghost` | `soft` | `done` | `active`);
+  `done` / `active` are the status colours, `--status-done` (green) and
+  `--status-active` (amber), each text on a 12% tint of itself
 - `link-variants.ts` — `linkVariants` (`underline: always | hover`,
   `tone: default | primary`), a cva function rather than a component because
   the call sites are `<a>`, `next/link`, and markdown-rendered anchors

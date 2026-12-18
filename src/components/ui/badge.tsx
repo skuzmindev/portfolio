@@ -17,6 +17,16 @@ const badgeVariants = cva(
           'bg-[color-mix(in_oklab,var(--foreground)_8%,var(--background))]',
           'border-[color-mix(in_oklab,var(--foreground)_10%,var(--background))]',
         ],
+        done: [
+          'text-(--status-done)',
+          'bg-[color-mix(in_oklab,var(--status-done)_12%,var(--background))]',
+          'border-[color-mix(in_oklab,var(--status-done)_24%,var(--background))]',
+        ],
+        active: [
+          'text-(--status-active)',
+          'bg-[color-mix(in_oklab,var(--status-active)_12%,var(--background))]',
+          'border-[color-mix(in_oklab,var(--status-active)_24%,var(--background))]',
+        ],
       },
     },
     defaultVariants: { variant: 'ghost' },

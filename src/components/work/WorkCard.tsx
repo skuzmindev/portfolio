@@ -3,7 +3,7 @@ import { ExternalLink, PlayCircle, FolderGit2, ScrollText } from 'lucide-react';
 import { Github } from '@/components/icons/brand-icons';
 import { Badge, badgeVariants } from '@/components/ui/badge';
 import { languageColor } from '@/lib/languages';
-import { statusLabel } from '@/lib/work-status';
+import { STATUS_BADGE, statusLabel } from '@/lib/work-status';
 import type { WorkSummary } from '@/lib/work-content';
 
 const KIND_ICON = {
@@ -32,7 +32,9 @@ export function WorkCard({ item }: { item: WorkSummary }) {
             {item.title}
           </Link>
         </h3>
-        <Badge className="shrink-0">{statusLabel(item.status)}</Badge>
+        <Badge variant={STATUS_BADGE[item.status]} className="shrink-0">
+          {statusLabel(item.status)}
+        </Badge>
       </div>
 
       {/* Research leads with its authors; a project leads with what it is. */}

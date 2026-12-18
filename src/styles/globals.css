@@ -36,6 +36,13 @@
   --primary-value: light-dark(oklch(48% 0.109 245), oklch(68% 0.157 245));
   --primary-foreground: light-dark(oklch(97% 0.02 245), oklch(20% 0.02 245));
 
+  /*
+   * Status badges: green for done, amber for under way. Each is text on a 12%
+   * tint of itself, measured 5.3 / 7.6:1 light / dark. Blue stays the link colour.
+   */
+  --status-done: light-dark(oklch(46% 0.1 150), oklch(82% 0.13 150));
+  --status-active: light-dark(oklch(48% 0.085 65), oklch(84% 0.11 75));
+
   --border: light-dark(oklch(82% 0.012 245), oklch(50% 0.022 245));
   --ring: var(--primary-value);
 }
