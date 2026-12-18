@@ -21,8 +21,8 @@ import { NowFact } from '@/components/ui/NowFact';
 import { HeroCircuit, HeroCircuitStrip } from '@/components/home/HeroCircuit';
 
 export default async function HomePage() {
-  // Already ordered by date desc in the query.
-  const recentWork = (await getAllWork()).slice(0, 4);
+  // Already ordered by date desc. Every item shows: there is no list page.
+  const work = await getAllWork();
 
   return (
     <>
@@ -111,7 +111,7 @@ export default async function HomePage() {
         <HeroCircuitStrip className="mx-auto mt-12 md:mx-0 xl:hidden" />
       </section>
 
-      {/* About — the old /about page, condensed. /about 308s here. */}
+      {/* About — the old /about page, condensed. */}
       <section id="about" className="scroll-mt-16 py-12">
         <SectionLabel>About</SectionLabel>
         <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
@@ -172,13 +172,11 @@ export default async function HomePage() {
         </dl>
       </section>
 
-      {/* Work */}
-      <section className="py-12">
-        <SectionLabel href="/work" linkLabel="All work">
-          Recent work
-        </SectionLabel>
+      {/* Work — the old /work list. /work 308s here. */}
+      <section id="work" className="scroll-mt-16 py-12">
+        <SectionLabel>Work</SectionLabel>
         <div className="divide-y divide-border border-y border-border">
-          {recentWork.map(item => (
+          {work.map(item => (
             <WorkCard key={item.slug} item={item} />
           ))}
         </div>

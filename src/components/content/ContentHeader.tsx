@@ -29,7 +29,7 @@ export function ContentHeader({ item }: { item: WorkItem }) {
     <>
       <header className="pt-12 md:pt-16">
         <Link
-          href="/work"
+          href="/#work"
           className={cn(
             linkVariants(),
             'inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase'

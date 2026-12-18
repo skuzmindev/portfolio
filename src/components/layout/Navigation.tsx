@@ -6,7 +6,10 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 
-const links = [{ href: '/work', label: 'Work' }];
+// `match` marks the link current: /#work is an anchor, so it is lit on detail pages.
+// Plain <a>, not <Link>: Next ignores a click to the hash already in the URL,
+// so a second click on Work after scrolling away would do nothing.
+const links = [{ href: '/#work', match: '/work/', label: 'Work' }];
 
 export function Navigation() {
   const pathname = usePathname();
@@ -36,19 +39,21 @@ export function Navigation() {
 
         <nav aria-label="Main" className="flex items-center gap-1">
           {links.map(link => (
-            <Link
+            <a
               key={link.href}
               href={link.href}
-              aria-current={pathname.startsWith(link.href) ? 'page' : undefined}
+              aria-current={
+                pathname.startsWith(link.match) ? 'page' : undefined
+              }
               className={cn(
                 'rounded-lg px-2.5 py-1.5 text-sm whitespace-nowrap transition-colors hover:bg-muted sm:px-3',
-                pathname.startsWith(link.href)
+                pathname.startsWith(link.match)
                   ? 'font-medium text-foreground'
                   : 'text-subtle-foreground'
               )}
             >
               {link.label}
-            </Link>
+            </a>
           ))}
           <ThemeToggle />
         </nav>

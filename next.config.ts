@@ -1,25 +1,10 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  // /projects and /research merged into /work. 308s so existing links and
-  // search results keep resolving.
+  // The /work list folded into the home page's Work section; /work was in the
+  // sitemap, so it 308s rather than 404s. Detail pages still live at /work/:slug.
   async redirects() {
-    return [
-      { source: '/projects', destination: '/work', permanent: true },
-      {
-        source: '/projects/:slug',
-        destination: '/work/:slug',
-        permanent: true,
-      },
-      { source: '/research', destination: '/work', permanent: true },
-      {
-        source: '/research/:slug',
-        destination: '/work/:slug',
-        permanent: true,
-      },
-      // /about folded into the home page's About section.
-      { source: '/about', destination: '/#about', permanent: true },
-    ];
+    return [{ source: '/work', destination: '/#work', permanent: true }];
   },
 };
 

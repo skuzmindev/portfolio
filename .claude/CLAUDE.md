@@ -32,10 +32,11 @@ src/app/
   (site)/
     layout.tsx            ← Navigation + Footer shell, ThemeProvider
     error.tsx             ← segment error boundary
-    page.tsx              ← / (hero, about, background, recent work, press, contact)
+    page.tsx              ← / (hero, about, background, work, press, contact)
     not-found.tsx         ← 404
+    [...missing]/page.tsx ← calls notFound() so unmatched URLs get the 404 above
+                            inside this layout, not Next's bare default
     work/
-      page.tsx            ← /work list, all kinds (SSG)
       [slug]/page.tsx     ← /work/:slug detail (SSG via generateStaticParams)
 ```
 
@@ -45,10 +46,12 @@ name.
 
 Page metadata is exported via `generateMetadata()`. Data loading is async in Server Components.
 
-`/projects` and `/research` were merged into `/work`; both old paths (list and
-`:slug`) 308 to their `/work` equivalents via `redirects()` in `next.config.ts`.
-`/about` was folded into the home page's About section and 308s to `/#about`.
-Keep those redirects — the old URLs are indexed.
+There is no list page: on 2026-12-18 the `/work` list folded into the home
+page's Work section, which shows every item. Bring a list page back only past
+~8–10 items. `/work` 308s to `/#work` via `redirects()` in `next.config.ts`,
+because it was in the sitemap. The older `/projects`, `/research` and `/about`
+redirects were dropped the same day — the site had never been linked from
+anywhere, so they guarded nothing.
 
 ### Content System
 
@@ -58,8 +61,7 @@ Content is **markdown files in `content/work/`** — no CMS, no external service
 - **Project by convention**: `github`, `demo`
 - **Research by convention**: `abstract`, `authors[]`, `journal`, `conference`, `doi`, `arxiv`, `pdf`
 
-**`kind` gates almost nothing.** It selects the card icon, feeds the `/work`
-filter, and decides whether a card and detail header lead with `authors[]` or
+**`kind` gates almost nothing.** It selects the card icon and decides whether a card and detail header lead with `authors[]` or
 with `description` — that is the whole list. Every field above is parsed by
 `toSummary()`/`getWorkBySlug()` and rendered by `WorkCard`/`ContentHeader` for
 *either* kind. So a research item can carry a `github` — the VQE entry links its
@@ -78,7 +80,7 @@ Data flow: [src/lib/work-content.ts](../src/lib/work-content.ts) reads and parse
 - `getWorkBySlug(): WorkItem | null` — `WorkSummary` plus those five.
 - `getAllWorkSlugs(): string[]` — drives `generateStaticParams`.
 
-Keep the split: it's what stops a card from reading a `content` the list never loaded. `WorkCard`/`WorkList` take `WorkSummary`; `ContentHeader` takes `WorkItem`.
+Keep the split: it's what stops a card from reading a `content` the list never loaded. `WorkCard` takes `WorkSummary`; `ContentHeader` takes `WorkItem`.
 
 The markdown body is rendered by `react-markdown` in [src/components/mdx/MDXContent.tsx](../src/components/mdx/MDXContent.tsx) (Server Component, despite the `mdx/` directory name — there is no MDX pipeline).
 
@@ -156,8 +158,6 @@ Components live in `src/components/ui/` as cva variants:
 - `link-variants.ts` — `linkVariants` (`underline: always | hover`,
   `tone: default | primary`), a cva function rather than a component because
   the call sites are `<a>`, `next/link`, and markdown-rendered anchors
-- `toggle.tsx` — `ToggleGroupItem` over Base UI's `Toggle`, for the `/work`
-  filter
 
 **daisyUI was removed on 2026-08-30.** It shipped ~288 KB of CSS for the 774
 bytes the site used, because Tailwind v4 cannot tree-shake plain rules in
@@ -170,8 +170,6 @@ Components that use browser APIs or React hooks need `'use client'`. Everything 
 
 - `src/components/layout/Navigation.tsx` — `usePathname`
 - `src/components/theme/theme-toggle.tsx` — `useTheme`, the `dark` class
-- `src/components/ui/toggle.tsx` — Base UI `Toggle` / `ToggleGroup`
-- `src/components/work/WorkList.tsx` — kind filter (`useState`)
 - `src/app/(site)/error.tsx` — error boundaries must be Client Components
 
 ### Component Organization
@@ -184,13 +182,9 @@ src/components/
   layout/   ← Navigation and Footer
   mdx/      ← MDXContent renderer (react-markdown, Server Component)
   theme/    ← ThemeToggle (`dark` class)
-  ui/       ← PageHeader, SectionLabel, button/badge/toggle variants
-  work/     ← WorkCard (kind-driven) and WorkList (ToggleGroup filter)
+  ui/       ← SectionLabel, NowFact, button/badge/link variants
+  work/     ← WorkCard (kind-driven)
 ```
-
-`PageHeader` is the masthead for `/work` — h1 at the same scale as
-a detail page, optional lead, optional children (the filter row). It draws no
-backdrop of its own.
 
 `WorkCard` renders both kinds — icon, subtitle line, and meta links branch on `item.kind`. Don't add a second card component; extend this one.
 
