@@ -62,12 +62,10 @@ export const FOCUS_AREAS = [
 
 /**
  * Coverage of one story — arriving from Ukraine to study at Scranton, Aug 2022.
- * The Citizen's Voice and Times-Tribune run the same syndicated piece.
  */
 export const PRESS = [
   {
-    // Syndicated; the Citizen's Voice copy: https://www.citizensvoice.com/2022/08/24/from-fear-to-future-student-from-ukraine-enrolls-in-university-of-scranton/
-    outlets: ['The Times-Tribune', "The Citizen's Voice"],
+    outlets: ['The Times-Tribune'],
     headline:
       'From fear to future: Student from Ukraine enrolls in University of Scranton',
     date: '2022-08-24',

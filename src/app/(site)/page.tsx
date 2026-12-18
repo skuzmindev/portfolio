@@ -187,7 +187,7 @@ export default async function HomePage() {
         <SectionLabel>Press</SectionLabel>
         <p className="mb-6 max-w-2xl text-base leading-relaxed text-muted-foreground">
           In August 2022 I left Ukraine to start my degree at the University of
-          Scranton. Four newsrooms covered the move.
+          Scranton. Three newsrooms covered the move.
         </p>
         <ul className="divide-y divide-border border-y border-border">
           {PRESS.map(item => (
@@ -227,7 +227,7 @@ export default async function HomePage() {
         <SectionLabel>Contact</SectionLabel>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-md text-base leading-relaxed text-muted-foreground">
-            Open to Collaboration
+            Open to collaboration
           </p>
           <div className="flex flex-wrap gap-2">
             <a
