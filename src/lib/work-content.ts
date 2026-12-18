@@ -80,13 +80,26 @@ function toStatus(value: unknown, kind: WorkKind): WorkStatus {
 
 function toSummary(slug: string, fm: Frontmatter): WorkSummary {
   const kind: WorkKind = fm.kind === 'research' ? 'research' : 'project';
+  const title = str(fm.title);
+  const date = toDate(fm.date);
+  // Without these a card renders an empty link and "Invalid Date": stop the build
+  // instead. YYYY-MM-DD only: the sort and the card's year both read it as text.
+  if (
+    !title ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+    Number.isNaN(Date.parse(date))
+  ) {
+    throw new Error(
+      `content/work/${slug}.md: needs a \`title\` and a quoted \`date\` like '2026-09-12'`
+    );
+  }
 
   return {
     kind,
     slug,
-    title: str(fm.title) ?? '',
+    title,
     description: str(fm.description) ?? '',
-    date: toDate(fm.date),
+    date,
     tags: strArray(fm.tags) ?? [],
     status: toStatus(fm.status, kind),
     url: `/work/${slug}`,
@@ -99,16 +112,21 @@ function toSummary(slug: string, fm: Frontmatter): WorkSummary {
   };
 }
 
-/** Reads and parses one file. Returns null when the slug has no file. */
+/**
+ * Reads and parses one file the caller knows exists. A YAML error throws with
+ * the file named, so a typo fails the build instead of dropping the item.
+ */
 async function parse(
   slug: string
-): Promise<{ data: Frontmatter; body: string } | null> {
+): Promise<{ data: Frontmatter; body: string }> {
+  const raw = await readFile(path.join(CONTENT_DIR, `${slug}.md`), 'utf8');
   try {
-    const raw = await readFile(path.join(CONTENT_DIR, `${slug}.md`), 'utf8');
     const { data, content } = matter(raw);
     return { data, body: content.trim() };
-  } catch {
-    return null;
+  } catch (error) {
+    throw new Error(`content/work/${slug}.md: ${(error as Error).message}`, {
+      cause: error,
+    });
   }
 }
 
@@ -122,23 +140,18 @@ export async function getAllWorkSlugs(): Promise<string[]> {
 export async function getAllWork(): Promise<WorkSummary[]> {
   const slugs = await getAllWorkSlugs();
 
-  const parsed = await Promise.all(
-    slugs.map(async slug => {
-      const file = await parse(slug);
-      return file && toSummary(slug, file.data);
-    })
+  const items = await Promise.all(
+    slugs.map(async slug => toSummary(slug, (await parse(slug)).data))
   );
 
-  return parsed
-    .filter((s): s is WorkSummary => s !== null && s !== undefined)
-    .sort((a, b) => b.date.localeCompare(a.date));
+  return items.sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/** Null for a slug with no file — an unknown URL never reaches the filesystem. */
 export async function getWorkBySlug(slug: string): Promise<WorkItem | null> {
-  const file = await parse(slug);
-  if (!file) return null;
+  if (!(await getAllWorkSlugs()).includes(slug)) return null;
 
-  const { data, body } = file;
+  const { data, body } = await parse(slug);
   return {
     ...toSummary(slug, data),
     content: body,
