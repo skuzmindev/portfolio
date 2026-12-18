@@ -53,16 +53,6 @@ export default function OpengraphImage() {
           {TAGLINE}
         </div>
       </div>
-
-      <div
-        style={{
-          display: 'flex',
-          fontSize: 24,
-          color: 'rgba(248, 248, 242, 0.6)',
-        }}
-      >
-        Software engineering
-      </div>
     </div>,
     size
   );
