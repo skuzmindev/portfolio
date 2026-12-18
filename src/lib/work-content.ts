@@ -29,7 +29,6 @@ export interface WorkSummary {
   demo?: string;
   // research
   authors?: string[];
-  journal?: string;
   conference?: string;
 }
 
@@ -41,8 +40,6 @@ export interface WorkSummary {
 export interface WorkItem extends WorkSummary {
   content: string;
   abstract?: string;
-  doi?: string;
-  arxiv?: string;
   pdf?: string;
 }
 
@@ -107,7 +104,6 @@ function toSummary(slug: string, fm: Frontmatter): WorkSummary {
     github: str(fm.github),
     demo: str(fm.demo),
     authors: strArray(fm.authors),
-    journal: str(fm.journal),
     conference: str(fm.conference),
   };
 }
@@ -156,8 +152,6 @@ export async function getWorkBySlug(slug: string): Promise<WorkItem | null> {
     ...toSummary(slug, data),
     content: body,
     abstract: str(data.abstract),
-    doi: str(data.doi),
-    arxiv: str(data.arxiv),
     pdf: str(data.pdf),
   };
 }

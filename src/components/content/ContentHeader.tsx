@@ -23,12 +23,6 @@ export function ContentHeader({ item }: { item: WorkItem }) {
     item.github && { href: item.github, label: 'View code' },
     item.demo && { href: item.demo, label: 'Open demo', primary: true },
     item.pdf && { href: item.pdf, label: 'Read PDF', primary: true },
-    item.doi && { href: `https://doi.org/${item.doi}`, label: 'DOI' },
-    // Both fields hold a bare identifier, not a URL — prefix them the same way.
-    item.arxiv && {
-      href: `https://arxiv.org/abs/${item.arxiv}`,
-      label: 'arXiv',
-    },
   ].filter(Boolean) as { href: string; label: string; primary?: boolean }[];
 
   return (
@@ -78,7 +72,6 @@ export function ContentHeader({ item }: { item: WorkItem }) {
             {statusLabel(item.status)}
           </span>
           <time dateTime={item.date}>{formatDate(item.date)}</time>
-          {item.journal && <span>{item.journal}</span>}
           {item.conference && <span>{item.conference}</span>}
         </p>
 

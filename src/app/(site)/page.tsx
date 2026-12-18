@@ -9,9 +9,12 @@ import {
   CREDENTIALS,
   EMAIL,
   FOCUS_AREAS,
+  GITHUB_URL,
+  LINKEDIN_URL,
   MATH_TOPICS,
   PRESS,
   STACK,
+  TAGLINE,
 } from '@/lib/profile';
 import { WorkCard } from '@/components/work/WorkCard';
 import { SectionLabel } from '@/components/ui/SectionLabel';
@@ -35,10 +38,7 @@ export default async function HomePage() {
               Serhii Kuzmin
             </h1>
             {/* One positioning line, then one paragraph that adds to it. */}
-            <p className="mt-3 text-xl text-balance md:text-2xl">
-              Software engineer — backend, systems, and quantitative
-              development.
-            </p>
+            <p className="mt-3 text-xl text-balance md:text-2xl">{TAGLINE}</p>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
               I write server-side services in Python, work close to the machine
@@ -63,7 +63,7 @@ export default async function HomePage() {
                 Email me
               </a>
               <a
-                href="https://github.com/skuzmindev"
+                href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={buttonVariants({
@@ -75,7 +75,7 @@ export default async function HomePage() {
                 <Github className="h-4 w-4" />
               </a>
               <a
-                href="https://www.linkedin.com/in/skuzmin-dev"
+                href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={buttonVariants({

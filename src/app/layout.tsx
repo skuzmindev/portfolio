@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { SITE_NAME, SITE_URL, socialMetadata } from '@/lib/site';
+import { TAGLINE } from '@/lib/profile';
 import '@/styles/globals.css';
 
 /*
@@ -21,8 +22,7 @@ const jetbrainsMono = localFont({
   fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
 });
 
-const description =
-  'Software engineer — backend, systems, and quantitative development. C, Python and TypeScript, with research in quantum computing.';
+const description = `${TAGLINE} C, Python and TypeScript, with research in quantum computing.`;
 
 export const metadata: Metadata = {
   // Makes the relative URLs below, and the generated OG image, absolute.

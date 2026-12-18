@@ -17,7 +17,7 @@ No test suite is configured.
 
 ## Architecture
 
-Personal portfolio for Serhii Kuzmin, deployed at `skuzmin.dev`. Built with **Next.js 16** (App Router, SSG), **React 19**, **TypeScript**, **Tailwind CSS v4**, and **shadcn/ui on Base UI**. Content is markdown in `content/work/` — no CMS, no external service, no build-time network.
+Personal portfolio for Serhii Kuzmin, deployed at `skuzmin.dev`. Built with **Next.js 16** (App Router, SSG), **React 19**, **TypeScript**, and **Tailwind CSS v4**, with shadcn-style cva variants. Content is markdown in `content/work/` — no CMS, no external service, no build-time network.
 
 ### Routing
 
@@ -59,7 +59,7 @@ Content is **markdown files in `content/work/`** — no CMS, no external service
 
 - **Shared**: `title`, `description`, `date`, `status`, `tags[]`, `youtubeUrl`
 - **Project by convention**: `github`, `demo`
-- **Research by convention**: `abstract`, `authors[]`, `journal`, `conference`, `doi`, `arxiv`, `pdf`
+- **Research by convention**: `abstract`, `authors[]`, `conference`, `pdf`
 
 **`kind` gates almost nothing.** It selects the card icon and decides whether a card and detail header lead with `authors[]` or
 with `description` — that is the whole list. Every field above is parsed by
@@ -76,8 +76,8 @@ The first entry of `tags[]` is treated as the primary language (project) or fiel
 
 Data flow: [src/lib/work-content.ts](../src/lib/work-content.ts) reads and parses the files with `gray-matter`. Two shapes:
 
-- `getAllWork(): WorkSummary[]` — every file, newest first. No `content`, `abstract`, `doi`, `arxiv`, `pdf`.
-- `getWorkBySlug(): WorkItem | null` — `WorkSummary` plus those five.
+- `getAllWork(): WorkSummary[]` — every file, newest first. No `content`, `abstract`, `pdf`.
+- `getWorkBySlug(): WorkItem | null` — `WorkSummary` plus those three.
 - `getAllWorkSlugs(): string[]` — drives `generateStaticParams`.
 
 Keep the split: it's what stops a card from reading a `content` the list never loaded. `WorkCard` takes `WorkSummary`; `ContentHeader` takes `WorkItem`.
@@ -128,9 +128,10 @@ dark` falls back to the system preference.
 ### Styling
 
 Tailwind CSS v4, no component framework and no CSS imports beyond Tailwind
-itself. PostCSS via `@tailwindcss/postcss`. Base UI's state styling uses
-Tailwind's own bare `data-*` variants (`group-data-pressed:`), so the `shadcn`
-package is a CLI run through `pnpm dlx` and not a dependency.
+itself. PostCSS via `@tailwindcss/postcss`. No headless UI library: the one
+stateful control, the theme switch, is a native `<button aria-pressed>` styled
+with Tailwind's `group-aria-pressed:` variant. The `shadcn` package is a CLI run
+through `pnpm dlx` and not a dependency.
 
 Tokens: `background`, `foreground`, `muted-foreground` (secondary prose),
 `subtle-foreground` (card descriptions, meta rows), `muted` (surfaces),

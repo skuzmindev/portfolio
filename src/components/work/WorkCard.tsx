@@ -16,7 +16,6 @@ export function WorkCard({ item }: { item: WorkSummary }) {
   const [language, ...topics] = item.tags;
   const isResearch = item.kind === 'research';
   const Icon = KIND_ICON[item.kind];
-  const venue = item.journal ?? item.conference;
 
   return (
     <article className="group relative py-5">
@@ -45,9 +44,9 @@ export function WorkCard({ item }: { item: WorkSummary }) {
               {item.authors.join(', ')}
             </p>
           )}
-          {venue && (
+          {item.conference && (
             <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">
-              {venue}
+              {item.conference}
             </p>
           )}
         </>

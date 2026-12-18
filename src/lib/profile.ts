@@ -34,6 +34,12 @@ export const CREDENTIALS = [
 
 /** One constant — hero, contact section, and footer all point at the same inbox. */
 export const EMAIL = 'sergeykuzmin495@gmail.com';
+export const GITHUB_URL = 'https://github.com/skuzmindev';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/skuzmin-dev';
+
+/** The positioning line: hero, share image and the site description. */
+export const TAGLINE =
+  'Software engineer — backend, systems, and quantitative development.';
 
 /** Extra rows in the home Background list. */
 export const MATH_TOPICS = [

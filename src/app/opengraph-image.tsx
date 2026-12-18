@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { OG_IMAGE_ALT, SITE_DOMAIN } from '@/lib/site';
+import { TAGLINE } from '@/lib/profile';
 
 // One card for the whole site, served at /opengraph-image. Pages point at it
 // through `socialMetadata()` rather than relying on segment inheritance, which
@@ -8,10 +9,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 export const alt = OG_IMAGE_ALT;
 
-const GRID = 48;
 const INK = '#f8f8f2';
 const PAPER = '#191e24';
-const RULE = 'rgba(248, 248, 242, 0.08)';
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -25,10 +24,6 @@ export default function OpengraphImage() {
         background: PAPER,
         color: INK,
         padding: 72,
-        // The site's graph-paper backdrop, drawn with gradients so Satori
-        // can render it without an image asset.
-        backgroundImage: `linear-gradient(to right, ${RULE} 1px, transparent 1px), linear-gradient(to bottom, ${RULE} 1px, transparent 1px)`,
-        backgroundSize: `${GRID}px ${GRID}px`,
       }}
     >
       <div
@@ -55,7 +50,7 @@ export default function OpengraphImage() {
             color: 'rgba(248, 248, 242, 0.72)',
           }}
         >
-          Software engineer — backend, systems, and quantitative development.
+          {TAGLINE}
         </div>
       </div>
 

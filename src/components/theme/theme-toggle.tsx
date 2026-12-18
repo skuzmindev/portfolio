@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
-import { Toggle } from '@base-ui/react/toggle';
 import { Sun, Moon } from 'lucide-react';
 
 import { buttonVariants } from '@/components/ui/button';
@@ -27,9 +26,10 @@ export function ThemeToggle() {
   const isDark = resolvedTheme === 'dark';
 
   return (
-    <Toggle
-      pressed={isDark}
-      onPressedChange={next => setTheme(next ? 'dark' : 'light')}
+    <button
+      type="button"
+      aria-pressed={isDark}
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
       // After the button classes, so tailwind-merge keeps inline-grid.
       className={cn(
@@ -40,15 +40,15 @@ export function ThemeToggle() {
       <Moon
         className={cn(
           swapIcon,
-          'rotate-45 opacity-0 group-data-pressed:rotate-0 group-data-pressed:opacity-100'
+          'rotate-45 opacity-0 group-aria-pressed:rotate-0 group-aria-pressed:opacity-100'
         )}
       />
       <Sun
         className={cn(
           swapIcon,
-          'rotate-0 opacity-100 group-data-pressed:-rotate-45 group-data-pressed:opacity-0'
+          'rotate-0 opacity-100 group-aria-pressed:-rotate-45 group-aria-pressed:opacity-0'
         )}
       />
-    </Toggle>
+    </button>
   );
 }

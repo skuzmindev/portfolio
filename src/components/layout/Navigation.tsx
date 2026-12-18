@@ -6,11 +6,6 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 
-// `match` marks the link current: /#work is an anchor, so it is lit on detail pages.
-// Plain <a>, not <Link>: Next ignores a click to the hash already in the URL,
-// so a second click on Work after scrolling away would do nothing.
-const links = [{ href: '/#work', match: '/work/', label: 'Work' }];
-
 export function Navigation() {
   const pathname = usePathname();
 
@@ -38,23 +33,20 @@ export function Navigation() {
         </Link>
 
         <nav aria-label="Main" className="flex items-center gap-1">
-          {links.map(link => (
-            <a
-              key={link.href}
-              href={link.href}
-              aria-current={
-                pathname.startsWith(link.match) ? 'page' : undefined
-              }
-              className={cn(
-                'rounded-lg px-2.5 py-1.5 text-sm whitespace-nowrap transition-colors hover:bg-muted sm:px-3',
-                pathname.startsWith(link.match)
-                  ? 'font-medium text-foreground'
-                  : 'text-subtle-foreground'
-              )}
-            >
-              {link.label}
-            </a>
-          ))}
+          {/* Lit on detail pages, but no aria-current: it is not the page you
+            are on. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <Link> ignores a click to the hash already in the URL, so a second click on Work would not scroll. */}
+          <a
+            href="/#work"
+            className={cn(
+              'rounded-lg px-2.5 py-1.5 text-sm whitespace-nowrap transition-colors hover:bg-muted sm:px-3',
+              pathname.startsWith('/work/')
+                ? 'font-medium text-foreground'
+                : 'text-subtle-foreground'
+            )}
+          >
+            Work
+          </a>
           <ThemeToggle />
         </nav>
       </div>

@@ -1,15 +1,11 @@
 import { Github, Linkedin } from '@/components/icons/brand-icons';
-import { EMAIL } from '@/lib/profile';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '@/lib/profile';
 import { linkVariants } from '@/components/ui/link-variants';
 import { cn } from '@/lib/utils';
 
 const externals = [
-  { href: 'https://github.com/skuzmindev', label: 'GitHub', Icon: Github },
-  {
-    href: 'https://www.linkedin.com/in/skuzmin-dev',
-    label: 'LinkedIn',
-    Icon: Linkedin,
-  },
+  { href: GITHUB_URL, label: 'GitHub', Icon: Github },
+  { href: LINKEDIN_URL, label: 'LinkedIn', Icon: Linkedin },
 ];
 
 /**
