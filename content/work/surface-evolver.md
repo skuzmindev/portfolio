@@ -16,7 +16,6 @@ tags:
   - Legacy modernisation
 github: 'https://github.com/skuzmindev/surface-evolver'
 demo: 'https://surface-evolver.vercel.app/'
-youtubeUrl: 'https://youtu.be/ypMWVkUXZn8'
 ---
 
 # What it is
