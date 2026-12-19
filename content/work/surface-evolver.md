@@ -15,7 +15,7 @@ tags:
   - Anti-corruption layer
   - Legacy modernisation
 github: 'https://github.com/skuzmindev/surface-evolver'
-demo: 'https://surface-evolver.vercel.app/'
+demo: 'https://skuzmindev.github.io/surface-evolver-landing/'
 ---
 
 # What it is
