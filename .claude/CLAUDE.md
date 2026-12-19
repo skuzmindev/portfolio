@@ -43,10 +43,25 @@ passes none and gets `Serhii Kuzmin — Portfolio`. Don't re-add the name.
 
 There is no list page: on 2026-12-18 the `/work` list folded into the home
 page's Work section, which shows every item. Bring a list page back only past
-~8–10 items. `/work` redirects to `/#work` because it was in the sitemap. The
-redirect lives in **two places that must stay in step**: `redirects` in
-`astro.config.mjs` (a static build can only emit a meta-refresh page, so this
-covers dev and other hosts) and `vercel.json` (a real 308 in production).
+~8–10 items. `/work` 308s to `/#work` because it was in the sitemap. The rule
+is in `public/_redirects`, which only Cloudflare reads: on `pnpm run dev`,
+`/work` is a 404.
+
+### Hosting
+
+Cloudflare Workers, static assets only (`wrangler.jsonc`, no Worker script).
+Workers Builds runs `pnpm run build`, then `npx wrangler deploy`, which uploads
+`dist/`. Vercel hosted it until 2026-12-18.
+
+- `build.format: 'file'` in `astro.config.mjs` writes `work/arcops.html`, not
+  `work/arcops/index.html`. Cloudflare then serves `/work/arcops` directly and
+  307s `/work/arcops/` and `/work/arcops.html` to it. With the folder format it
+  would redirect every detail URL to a trailing slash.
+- That format puts `.html` in `Astro.url.pathname`, so `Site.astro` strips it
+  for canonicals and `og:url`. Keep that if you touch the head.
+- `not_found_handling: "404-page"` serves `dist/404.html` with a 404 status.
+- To check the real routing locally: `pnpm run build`, then
+  `pnpm dlx wrangler dev` (serves `dist/` with `_redirects` on :8787).
 
 ### Content System
 
@@ -215,7 +230,7 @@ The build reads content from the filesystem, so **it needs no credentials and no
 
 **Run `pnpm run build:clean` before pushing.** A local `node_modules` can keep a
 package alive after it leaves `package.json`, so a local build can pass while
-Vercel's clean install fails. It happened once: `bunx shadcn` left a package
+the host's clean install fails. It happened once: `bunx shadcn` left a package
 behind and `globals.css` imported a stylesheet from it.
 
 ## History

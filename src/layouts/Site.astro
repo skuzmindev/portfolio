@@ -28,7 +28,10 @@ const {
 
 const homeTitle = `${SITE_NAME} — Portfolio`;
 const fullTitle = title ? `${title} — ${SITE_NAME}` : homeTitle;
-const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+// build.format 'file' makes the pathname /work/arcops.html; the served URL
+// has no extension.
+const path = Astro.url.pathname.replace(/(index)?\.html$/, '');
+const canonical = new URL(path, SITE_URL).href;
 const image = new URL(OG_IMAGE, SITE_URL).href;
 const ogTitle = title ?? homeTitle;
 ---

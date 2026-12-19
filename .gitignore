@@ -28,8 +28,8 @@ bun-debug.log*
 .env.test.local
 .env.production.local
 
-# Vercel
-.vercel
+# Cloudflare (wrangler dev state)
+/.wrangler
 
 # TypeScript
 *.tsbuildinfo

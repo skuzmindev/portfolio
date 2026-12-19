@@ -5,11 +5,11 @@ import { rehypeWork } from './src/lib/rehype-work.ts';
 
 export default defineConfig({
   site: (process.env.SITE_URL ?? 'https://skuzmin.dev').replace(/\/$/, ''),
-  // The /work list folded into the home page's Work section; /work was in the
-  // sitemap, so it redirects rather than 404s. A static build can only emit a
-  // meta-refresh page; vercel.json makes it a real 308 in production. Keep the
-  // two in step.
-  redirects: { '/work': '/#work' },
+  // work/arcops.html rather than work/arcops/index.html, so Cloudflare serves
+  // /work/arcops as is instead of redirecting it to /work/arcops/.
+  build: { format: 'file' },
+  trailingSlash: 'never',
+  // The /work redirect lives in public/_redirects (a real 308 on Cloudflare).
   markdown: { processor: unified({ rehypePlugins: [rehypeWork] }) },
   vite: { plugins: [tailwindcss()] },
 });
