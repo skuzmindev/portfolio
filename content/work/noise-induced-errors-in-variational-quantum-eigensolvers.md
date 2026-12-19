@@ -40,49 +40,27 @@ authors:
 conference: Celebration of Student Scholars - University of Scranton
 ---
 
-## Introduction
+## Reflection
 
-Quantum computing holds the potential to solve problems beyond the reach of classical systems. One of its most promising near-term applications is the Variational Quantum Eigensolver (VQE) — a hybrid algorithm that combines parameterized quantum circuits with classical optimization to estimate ground state energies of quantum systems.
+The poster is what I presented at the Celebration of Student Scholars in May 2026. The paper came later, in December. Writing the paper made me redo parts of the analysis, and a few of my poster conclusions did not hold up. This page is about what changed and why. The poster linked here has two small corrections: the sign of _H_ in the Figure 1 caption and a ZIP code. Everything else is as I presented it.
 
-Despite its promise, VQE is constrained by a fundamental practical challenge: real quantum hardware is noisy. Readout errors, gate errors, and decoherence all degrade algorithm performance. This study focuses specifically on **readout noise** and its effect on the numerical stability of VQE by systematically varying measurement error rates and observing their impact on state probabilities.
+### The second ground state
 
----
+On the poster I scored the two-qubit system by one state, |10⟩. That was the state the optimiser landed on. However, _H = Z ⊗ Z_ has two ground states, |01⟩ and |10⟩, and both have energy −1. The exact state already put 4.8% of its probability on |01⟩. A double bit flip turns |10⟩ into |01⟩, which is still a correct answer. Counting only |10⟩ made the noise look worse than it was. At 20% readout error, |10⟩ alone falls to 0.596, while the whole ground subspace falls to 0.675.
 
-## Methods
+### Readout error is a bias
 
-The study examined two systems:
+The poster showed the wrong-state probability going up with the error rate. It did not say what that does to the energy. In the paper I worked it out. A symmetric readout error _p_ scales every Z-type expectation value by (1 − 2_p_) per qubit. More shots shrink the error bars, but the gap stays. At _p_ = 20% the two-qubit energy reads −0.350 instead of −1. The good news is that a predictable bias can be divided out. After the correction the energies come back to about −0.99 for one qubit and between −0.95 and −0.97 for two. However, the correction has a price. At _p_ = 20% on two qubits it needs about 7.7 times as many shots for the same precision.
 
-- **1-qubit system** with Hamiltonian _H = Z_, targeting ground state |1⟩ at optimal angle θ = π rad
-- **2-qubit system** with Hamiltonian _H = Z ⊗ Z_, targeting ground state |10⟩
+### What the flat line meant
 
-For each system, four simulation conditions were compared:
+On the poster I compared the noise model with the FakeManilaV2 backend and read the gap as real hardware being more stable. That comparison was not fair. The calibrated backends do not take the readout error rate as an input. Their readout error comes from a fixed snapshot of the device, so their line stays flat at every rate I tested. They behave like the noise model would at about 1% readout error. The range from 5% to 20% was a stress test, several times harsher than those devices.
 
-1. Exact statevector simulation (noiseless baseline)
-2. Ideal sampling (finite shots, no noise)
-3. Depolarizing noise model at varying error rates (5%, 10%, 15%, 20%)
-4. Hardware-calibrated backends: FakeManilaV2 (1-qubit) and FakeSherbrooke (2-qubit)
+I also called the synthetic model "depolarizing" throughout the poster. It actually had depolarizing and thermal relaxation errors on the gates, plus the readout error I was varying.
 
-Each sampled result was averaged over 20 repetitions (1000 shots for 1-qubit; 2000 shots for 2-qubit), with error bars representing one standard deviation.
+### What I would do next
 
----
-
-## Results
-
-### 1-Qubit System
-
-As readout error increased from 5% to 20%, the depolarizing noise model showed progressively larger leakage into the incorrect state |0⟩ — rising from 5.3% to 20.2%. In contrast, the hardware-calibrated FakeManilaV2 backend remained consistently stable at roughly 1.5% leakage across all tested error rates, suggesting that realistic device noise behaves differently from a simple depolarizing model.
-
-### 2-Qubit System
-
-In the two-qubit case, noise redistributed probability mass away from the correct ground state |10⟩ and into spurious outcomes. The depolarizing model showed the largest deviation from ideal behavior, while the FakeSherbrooke backend produced intermediate results. As the readout error rate increased from 5% to 20%, the probability of measuring the correct state decreased substantially across all noisy conditions.
-
----
-
-## Conclusion
-
-VQE systems are, as has been demonstrated, susceptible to readout noise. Even modest error rates can meaningfully distort measurement statistics, decreasing the probability of identifying the true ground state. The depolarizing noise model tends to overestimate error compared to hardware-calibrated backends, which may reflect the more structured nature of real device noise.
-
-For practical VQE implementations, noise should be treated as a primary design concern rather than an afterthought. Error mitigation software and techniques — such as measurement error mitigation and noise-aware circuit compilation — should be incorporated from the outset to improve reliability and numerical stability.
+I optimised the parameters without noise and only added noise when evaluating the result. Next I would like to optimise directly on noisy energies. I would also like to try asymmetric readout error, since a real qubit can relax while it is being measured. Also, both Hamiltonians here are a single Pauli string. Molecular Hamiltonians have many terms acting on different numbers of qubits. Each term is scaled by a different factor, so the minimum itself can move.
 
 ---
 
@@ -97,11 +75,3 @@ One constraint shaped the backend more than any other: Qiskit Aer's hardware-cal
 ## Acknowledgements
 
 This work was supported in part by a NASA minigrant awarded through the Pennsylvania Space Grant Consortium.
-
----
-
-## References
-
-1. Hidary, J. D. (2021). Quantum computing methods. In _Quantum Computing: An Applied Approach_ (pp. 143–206). Springer Cham.
-2. McClean, J. R., Romero, J., Babbush, R., & Aspuru-Guzik, A. (2015). The theory of variational hybrid quantum-classical algorithms. _arXiv_. https://arxiv.org/abs/1509.04279
-3. Cadi Tazi, L., & Thom, A. J. W. (2024). Folded Spectrum VQE: A quantum computing method for the calculation of molecular excited states. _Journal of Chemical Theory and Computation_. https://pmc.ncbi.nlm.nih.gov/articles/PMC10976647/
