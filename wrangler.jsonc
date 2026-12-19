@@ -1,11 +1,19 @@
 // Cloudflare Workers, static assets only: no Worker script, so every request is
 // served from dist/. Workers Builds runs `pnpm run build`, then `npx wrangler deploy`.
 {
-  "name": "skuzmin-dev",
+  "name": "portfolio",
   "compatibility_date": "2026-12-18",
+  // The site lives on skuzmin.dev only; no second copy on *.workers.dev.
+  "workers_dev": false,
   "assets": {
     "directory": "./dist",
     // Unknown URLs get dist/404.html with a 404 status.
     "not_found_handling": "404-page",
   },
+  // Cloudflare creates the DNS records and certificates for these itself.
+  // www 301s to the bare domain through a zone redirect rule, set in the dashboard.
+  "routes": [
+    { "pattern": "skuzmin.dev", "custom_domain": true },
+    { "pattern": "www.skuzmin.dev", "custom_domain": true },
+  ],
 }

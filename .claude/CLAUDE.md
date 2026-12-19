@@ -60,6 +60,18 @@ Workers Builds runs `pnpm run build`, then `npx wrangler deploy`, which uploads
 - That format puts `.html` in `Astro.url.pathname`, so `Site.astro` strips it
   for canonicals and `og:url`. Keep that if you touch the head.
 - `not_found_handling: "404-page"` serves `dist/404.html` with a 404 status.
+- Domains are declared in `wrangler.jsonc` (`routes`, `custom_domain: true`):
+  `skuzmin.dev` and `www.skuzmin.dev`. Cloudflare owns their DNS records and
+  certificates, so don't add A/CNAME records for them by hand. `workers_dev` is
+  off: the site has no second copy on `*.workers.dev`.
+- `www` 301s to the bare domain through a zone redirect rule (ruleset phase
+  `http_request_dynamic_redirect`), which is **not in the repo**. The bare
+  domain is canonical because canonicals and the sitemap use `SITE_URL`.
+- `public/.assetsignore` keeps Finder's `.DS_Store` files out of the upload;
+  before it they were publicly downloadable.
+- The zone's DNS was imported from Vercel on 2026-12-19 with ~100 junk
+  subdomains (a scan against Vercel's wildcard). They were deleted; only the
+  CAA records remain besides the Worker's own.
 - To check the real routing locally: `pnpm run build`, then
   `pnpm dlx wrangler dev` (serves `dist/` with `_redirects` on :8787).
 
