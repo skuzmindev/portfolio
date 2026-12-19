@@ -1,0 +1,260 @@
+---
+import { ArrowUpRight, Download, Mail } from '@lucide/astro';
+import Site from '@/layouts/Site.astro';
+import Github from '@/components/icons/Github.astro';
+import Linkedin from '@/components/icons/Linkedin.astro';
+import WorkCard from '@/components/WorkCard.astro';
+import SectionLabel from '@/components/SectionLabel.astro';
+import NowFact from '@/components/NowFact.astro';
+import HeroCircuit from '@/components/circuit/HeroCircuit.astro';
+import HeroCircuitStrip from '@/components/circuit/HeroCircuitStrip.astro';
+import { getAllWork } from '@/lib/work-content';
+import { languageColor } from '@/lib/languages';
+import { formatDate } from '@/lib/utils';
+import { buttonVariants } from '@/lib/button';
+import { linkVariants } from '@/lib/link-variants';
+import {
+  CREDENTIALS,
+  EMAIL,
+  FOCUS_AREAS,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  MATH_TOPICS,
+  PRESS,
+  STACK,
+  TAGLINE,
+} from '@/lib/profile';
+
+// Already ordered by date desc. Every item shows: there is no list page.
+const work = await getAllWork();
+
+const background = [
+  ...STACK,
+  { label: 'Mathematics', items: MATH_TOPICS, dots: false },
+  { label: 'Interests', items: FOCUS_AREAS, dots: false },
+];
+const iconLink = buttonVariants({ variant: 'ghost', size: 'icon-sm' });
+---
+
+<Site>
+  <!-- Hero -->
+  <section class="relative isolate pt-16 pb-16 md:pt-24">
+    <HeroCircuit />
+    <div
+      class="flex flex-col items-center gap-8 md:flex-row md:items-center md:justify-between md:gap-12"
+    >
+      <div class="max-w-2xl">
+        <h1
+          class="text-4xl font-semibold tracking-tight text-balance md:text-5xl"
+        >
+          Serhii Kuzmin
+        </h1>
+        <!-- One positioning line, then one paragraph that adds to it. -->
+        <p class="mt-3 text-xl text-balance md:text-2xl">{TAGLINE}</p>
+
+        <p
+          class="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground"
+        >
+          I write server-side services in Python, work close to the machine in C
+          and C++ where latency matters, and build the UIs on top in TypeScript
+          and React.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-2">
+          <a
+            href="/docs/resume.pdf"
+            download
+            class={buttonVariants({ variant: 'primary', size: 'md' })}
+          >
+            <Download class="h-4 w-4" />
+            Résumé
+          </a>
+          <a href={`mailto:${EMAIL}`} class={buttonVariants({ size: 'md' })}>
+            <Mail class="h-4 w-4" />
+            Email me
+          </a>
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={iconLink}
+            aria-label="GitHub"
+          >
+            <Github class="h-4 w-4" />
+          </a>
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={iconLink}
+            aria-label="LinkedIn"
+          >
+            <Linkedin class="h-4 w-4" />
+          </a>
+        </div>
+
+        <p
+          class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted-foreground"
+        >
+          {CREDENTIALS.map(fact => <span>{fact}</span>)}
+          <span><NowFact /></span>
+        </p>
+      </div>
+
+      <img
+        src="/images/hero.webp"
+        alt="Serhii Kuzmin"
+        width="512"
+        height="512"
+        fetchpriority="high"
+        class="h-56 w-56 shrink-0 rounded-full border border-border object-cover md:h-72 md:w-72"
+      />
+    </div>
+    <HeroCircuitStrip class="mx-auto mt-12 md:mx-0 xl:hidden" />
+  </section>
+
+  <!-- About -->
+  <section id="about" class="scroll-mt-16 py-12">
+    <SectionLabel>About</SectionLabel>
+    <div class="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+      <div class="space-y-4 text-base leading-relaxed">
+        <p>
+          I grew up in Ukraine taking computers apart to understand how they
+          work, and started coding at 13. Maths came first, though — I competed
+          in olympiads and presented at conferences from age 7, and graduated
+          from the University of Scranton in Computer Science and Mathematical
+          Sciences.
+        </p>
+        <p>
+          I build things end to end — desktop apps, backend services, mobile
+          apps, and quantum computing simulations — most of it self-taught, then
+          sharpened in college. The maths shows up as a habit: understand the
+          concept before reaching for the mechanics, which is what makes hard
+          engineering problems tractable.
+        </p>
+        <p>
+          In the summer of 2025 I joined a quantum computing project to find out
+          what research actually is, and about eight months later presented my
+          first results at a conference —{' '}
+          <a
+            href="/work/noise-induced-errors-in-variational-quantum-eigensolvers"
+            class={linkVariants({ underline: 'always', tone: 'primary' })}
+            >see the paper</a
+          >. Outside work I travel, cook, and organise outdoor trips — Death
+          Valley, and World’s End State Park in Pennsylvania.
+        </p>
+      </div>
+      <img
+        src="/images/about-origin.webp"
+        alt="Serhii Kuzmin on the University of Scranton campus"
+        width="640"
+        height="640"
+        loading="lazy"
+        decoding="async"
+        class="aspect-[4/3] w-full rounded-lg object-cover"
+      />
+    </div>
+  </section>
+
+  <!-- Background -->
+  <section class="py-12">
+    <SectionLabel>Background</SectionLabel>
+    <dl class="space-y-6">
+      {
+        background.map(group => (
+          <div class="grid gap-2 sm:grid-cols-[10rem_minmax(0,1fr)]">
+            <dt class="font-mono text-xs text-muted-foreground">
+              {group.label}
+            </dt>
+            <dd class="flex flex-wrap gap-x-5 gap-y-2">
+              {group.items.map(item => (
+                <span class="flex items-center gap-2">
+                  {group.dots && (
+                    <span
+                      class="h-2.5 w-2.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: languageColor(item) }}
+                    />
+                  )}
+                  {item}
+                </span>
+              ))}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- Work — the old /work list. /work redirects here. -->
+  <section id="work" class="scroll-mt-16 py-12">
+    <SectionLabel>Work</SectionLabel>
+    <div class="divide-y divide-border border-y border-border">
+      {work.map(item => <WorkCard item={item} />)}
+    </div>
+  </section>
+
+  <!-- Press -->
+  <section class="py-12">
+    <SectionLabel>Press</SectionLabel>
+    <p
+      class="mb-6 max-w-2xl text-base leading-relaxed text-muted-foreground"
+    >
+      In August 2022 I left Ukraine to start my degree at the University of
+      Scranton. Three newsrooms covered the move.
+    </p>
+    <ul class="divide-y divide-border border-y border-border">
+      {
+        PRESS.map(item => (
+          <li>
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6"
+            >
+              <span class="flex flex-col font-mono text-xs whitespace-nowrap text-muted-foreground sm:w-44">
+                {item.outlets.map(outlet => (
+                  <span>{outlet}</span>
+                ))}
+              </span>
+              <span class="flex-1 group-hover:text-primary">
+                {item.headline}
+              </span>
+              <span class="flex shrink-0 items-center gap-1.5 font-mono text-xs text-muted-foreground">
+                <time datetime={item.date}>
+                  {formatDate(item.date, {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                  })}
+                </time>
+                <ArrowUpRight class="h-3.5 w-3.5" />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Contact -->
+  <section class="py-12">
+    <SectionLabel>Contact</SectionLabel>
+    <div
+      class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
+    >
+      <p class="max-w-md text-base leading-relaxed text-muted-foreground">
+        Open to collaboration
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href={`mailto:${EMAIL}`}
+          class={buttonVariants({ variant: 'primary' })}
+        >
+          <Mail class="h-4 w-4" />
+          Email me
+        </a>
+      </div>
+    </div>
+  </section>
+</Site>

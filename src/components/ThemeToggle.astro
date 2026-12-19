@@ -1,0 +1,54 @@
+---
+import { Moon, Sun } from '@lucide/astro';
+import { buttonVariants } from '@/lib/button';
+import { cn } from '@/lib/utils';
+
+// Both icons share one grid cell and cross-fade with a quarter turn. They key
+// off the `dark` class the head script sets before paint, so there is no flash.
+const swapIcon =
+  'col-start-1 row-start-1 h-4 w-4 motion-safe:transition-[transform,rotate,opacity] motion-safe:duration-200 motion-safe:ease-out';
+---
+
+<button
+  type="button"
+  id="theme-toggle"
+  aria-label="Toggle theme"
+  class={cn(
+    buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
+    'relative inline-grid place-content-center'
+  )}
+>
+  <Moon
+    class={cn(swapIcon, 'rotate-45 opacity-0 dark:rotate-0 dark:opacity-100')}
+  />
+  <Sun
+    class={cn(
+      swapIcon,
+      'rotate-0 opacity-100 dark:-rotate-45 dark:opacity-0'
+    )}
+  />
+</button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.getElementById('theme-toggle')!;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+
+  function apply(dark: boolean) {
+    root.classList.toggle('dark', dark);
+    root.classList.toggle('light', !dark);
+    button.setAttribute('aria-pressed', String(dark));
+    button.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+  }
+
+  button.addEventListener('click', () => {
+    const dark = !root.classList.contains('dark');
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+    apply(dark);
+  });
+  // Follow the OS until the visitor picks a theme.
+  system.addEventListener('change', e => {
+    if (!localStorage.getItem('theme')) apply(e.matches);
+  });
+  apply(root.classList.contains('dark'));
+</script>

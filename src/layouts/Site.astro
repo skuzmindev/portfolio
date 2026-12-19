@@ -1,0 +1,106 @@
+---
+import Navigation from '@/components/Navigation.astro';
+import Footer from '@/components/Footer.astro';
+import { buttonVariants } from '@/lib/button';
+import { cn } from '@/lib/utils';
+import { TAGLINE } from '@/lib/profile';
+import { OG_IMAGE, OG_IMAGE_ALT, SITE_NAME, SITE_URL } from '@/lib/site';
+import '@/styles/globals.css';
+
+interface Props {
+  /** Bare page title; the layout appends the site name. Omit on the home page. */
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  authors?: string[];
+  tags?: string[];
+}
+
+const {
+  title,
+  description = `${TAGLINE} C, Python and TypeScript, with research in quantum computing.`,
+  type = 'website',
+  publishedTime,
+  authors = [],
+  tags = [],
+} = Astro.props;
+
+const homeTitle = `${SITE_NAME} — Portfolio`;
+const fullTitle = title ? `${title} — ${SITE_NAME}` : homeTitle;
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const image = new URL(OG_IMAGE, SITE_URL).href;
+const ogTitle = title ?? homeTitle;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Browser chrome matches `background` in each theme, so the page has no seam. -->
+    <meta name="theme-color" content="#f8fafd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c232a" media="(prefers-color-scheme: dark)" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/icon.png" type="image/png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={OG_IMAGE_ALT} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {authors.map(a => <meta property="article:author" content={a} />)}
+    {tags.map(t => <meta property="article:tag" content={t} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={OG_IMAGE_ALT} />
+
+    <!--
+      Pins `.light` / `.dark` before first paint, so there is no flash. A saved
+      choice wins, else the OS. With JS off there is no class and
+      `color-scheme: light dark` falls back to the system preference.
+    -->
+    <script is:inline>
+      (() => {
+        let saved = null;
+        try {
+          saved = localStorage.getItem('theme');
+        } catch {}
+        const dark =
+          saved === 'dark' ||
+          (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.add(dark ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class={cn(
+        buttonVariants({ variant: 'primary' }),
+        'sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-100'
+      )}
+    >
+      Skip to content
+    </a>
+    <div class="flex-1">
+      <Navigation />
+      <!-- 16px body: 14px was below comfortable reading size for long prose. -->
+      <main id="main" class="mx-auto w-full max-w-5xl px-6 pb-24">
+        <slot />
+      </main>
+    </div>
+    <Footer />
+  </body>
+</html>

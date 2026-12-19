@@ -3,8 +3,22 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
+ * The mono face is the drafting concept's voice — section labels, credentials,
+ * the facts rows, dates, code. Left to `ui-monospace` it resolved to SF Mono,
+ * Consolas or Liberation Mono depending on the visitor's OS. Local on purpose:
+ * the build must not need the network. Latin subset, one weight, 20.7KB.
+ */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrains-mono-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*
  * One hue axis, 245deg, for neutrals and accent alike. Each token is
- * `light-dark(light, dark)`, so the theme is just `color-scheme`: next-themes
+ * `light-dark(light, dark)`, so the theme is just `color-scheme`: the theme script
  * pins it with `.light` / `.dark`, and with JS off the system preference picks.
  *
  * Every tone is solved against a contrast target, on BOTH grounds it can
@@ -66,8 +80,8 @@
   --color-border: var(--border);
   --color-ring: var(--ring);
 
-  /* next/font appends its own metric-adjusted fallback chain after this. */
-  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
@@ -79,6 +93,60 @@
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/*
+ * Markdown write-ups (rendered by Astro, reshaped by lib/rehype-work.ts).
+ * Headings arrive shifted down one level; hairline rules under the top two.
+ */
+.prose {
+  @apply text-base wrap-break-word;
+
+  & h2 {
+    @apply mt-8 mb-4 border-b border-border pb-2 text-2xl font-semibold first:mt-0;
+  }
+  & h3 {
+    @apply mt-8 mb-4 border-b border-border pb-2 text-xl font-semibold first:mt-0;
+  }
+  & h4 {
+    @apply mt-6 mb-3 text-base font-semibold;
+  }
+  & p {
+    @apply mb-4 leading-relaxed;
+  }
+  & ul {
+    @apply mb-4 ml-6 list-disc space-y-1.5;
+  }
+  & ol {
+    @apply mb-4 ml-6 list-decimal space-y-1.5;
+  }
+  & blockquote {
+    @apply my-4 border-l-4 border-border pl-4 text-subtle-foreground;
+  }
+  & code {
+    @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em];
+  }
+  & pre {
+    @apply mb-4 overflow-x-auto rounded-lg bg-muted p-4 text-xs;
+  }
+  & thead {
+    @apply bg-muted;
+  }
+  & table {
+    @apply w-full border-collapse;
+  }
+  & th {
+    @apply border border-border px-3 py-1.5 text-left font-semibold;
+  }
+  & td {
+    @apply border border-border px-3 py-1.5;
+  }
+  & hr {
+    @apply my-6 border-border;
+  }
+  & img {
+    @apply my-4 h-auto w-full rounded-lg border border-border;
   }
 }
 

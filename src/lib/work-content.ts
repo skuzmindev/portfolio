@@ -1,13 +1,9 @@
-import { readFile, readdir } from 'node:fs/promises';
-import path from 'node:path';
-import matter from 'gray-matter';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import {
   STATUS_BY_KIND,
   type WorkKind,
   type WorkStatus,
 } from '@/lib/work-status';
-
-const CONTENT_DIR = path.join(process.cwd(), 'content', 'work');
 
 /**
  * What a card renders. Kind-specific fields are optional rather than a
@@ -108,49 +104,22 @@ function toSummary(slug: string, fm: Frontmatter): WorkSummary {
   };
 }
 
-/**
- * Reads and parses one file the caller knows exists. A YAML error throws with
- * the file named, so a typo fails the build instead of dropping the item.
- */
-async function parse(
-  slug: string
-): Promise<{ data: Frontmatter; body: string }> {
-  const raw = await readFile(path.join(CONTENT_DIR, `${slug}.md`), 'utf8');
-  try {
-    const { data, content } = matter(raw);
-    return { data, body: content.trim() };
-  } catch (error) {
-    throw new Error(`content/work/${slug}.md: ${(error as Error).message}`, {
-      cause: error,
-    });
-  }
-}
+type WorkEntry = CollectionEntry<'work'>;
 
-/** Every slug with a file. The filename is the slug. */
-export async function getAllWorkSlugs(): Promise<string[]> {
-  const files = await readdir(CONTENT_DIR);
-  return files.filter(f => f.endsWith('.md')).map(f => f.replace(/\.md$/, ''));
-}
-
-/** Newest first. */
+/** Every entry, newest first. The filename is the slug (`entry.id`). */
 export async function getAllWork(): Promise<WorkSummary[]> {
-  const slugs = await getAllWorkSlugs();
-
-  const items = await Promise.all(
-    slugs.map(async slug => toSummary(slug, (await parse(slug)).data))
-  );
-
-  return items.sort((a, b) => b.date.localeCompare(a.date));
+  const entries = await getCollection('work');
+  return entries
+    .map(e => toSummary(e.id, e.data))
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-/** Null for a slug with no file — an unknown URL never reaches the filesystem. */
-export async function getWorkBySlug(slug: string): Promise<WorkItem | null> {
-  if (!(await getAllWorkSlugs()).includes(slug)) return null;
-
-  const { data, body } = await parse(slug);
+/** The full document for a detail page; pass the entry to `render()` for the body. */
+export function toWorkItem(entry: WorkEntry): WorkItem {
+  const data = entry.data as Frontmatter;
   return {
-    ...toSummary(slug, data),
-    content: body,
+    ...toSummary(entry.id, data),
+    content: entry.body?.trim() ?? '',
     abstract: str(data.abstract),
     pdf: str(data.pdf),
   };

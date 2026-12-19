@@ -1,0 +1,62 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import Site from '@/layouts/Site.astro';
+import ContentHeader from '@/components/ContentHeader.astro';
+import SectionLabel from '@/components/SectionLabel.astro';
+import { toWorkItem } from '@/lib/work-content';
+import { youtubeEmbedUrl } from '@/lib/utils';
+
+export const getStaticPaths = (async () => {
+  const entries = await getCollection('work');
+  return entries.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const item = toWorkItem(entry);
+const { Content } = await render(entry);
+const embed = youtubeEmbedUrl(item.youtubeUrl);
+const isResearch = item.kind === 'research';
+---
+
+<Site
+  title={item.title}
+  description={item.description}
+  type="article"
+  publishedTime={item.date || undefined}
+  authors={item.authors}
+  tags={item.tags}
+>
+  <!-- Article column: centred on the page, text still ranged left inside it. -->
+  <div class="mx-auto max-w-3xl">
+    <ContentHeader item={item} />
+
+    {
+      embed && (
+        <section class="pt-16">
+          <SectionLabel>{isResearch ? 'Presentation' : 'Demo'}</SectionLabel>
+          <div class="aspect-video w-full overflow-hidden rounded-lg">
+            <iframe
+              src={embed}
+              title={isResearch ? 'Research video' : 'Project video'}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              class="h-full w-full"
+            />
+          </div>
+        </section>
+      )
+    }
+
+    {
+      item.content && (
+        <section class="pt-16">
+          <SectionLabel>Write-up</SectionLabel>
+          <div class="prose">
+            <Content />
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Site>

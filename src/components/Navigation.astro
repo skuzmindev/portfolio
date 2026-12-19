@@ -1,0 +1,43 @@
+---
+import ThemeToggle from '@/components/ThemeToggle.astro';
+import { cn } from '@/lib/utils';
+
+const onWork = Astro.url.pathname.startsWith('/work/');
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md"
+>
+  <div
+    class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-6"
+  >
+    <a href="/" class="flex shrink-0 items-center gap-2" aria-label="Home">
+      <img
+        src="/images/logo.png"
+        alt=""
+        width="144"
+        height="144"
+        fetchpriority="high"
+        class="h-9 w-9 shrink-0 rounded-full object-cover md:h-11 md:w-11"
+      />
+      <!-- Logo alone carries identity once the nav needs the width. -->
+      <span class="hidden text-sm font-semibold whitespace-nowrap sm:inline">
+        Serhii Kuzmin
+      </span>
+    </a>
+
+    <nav aria-label="Main" class="flex items-center gap-1">
+      <!-- Lit on detail pages, but no aria-current: it is not the page you are on. -->
+      <a
+        href="/#work"
+        class={cn(
+          'rounded-lg px-2.5 py-1.5 text-sm whitespace-nowrap transition-colors hover:bg-muted sm:px-3',
+          onWork ? 'font-medium text-foreground' : 'text-subtle-foreground'
+        )}
+      >
+        Work
+      </a>
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>

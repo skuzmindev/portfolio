@@ -4,13 +4,10 @@
 .pnp.*
 
 # Build outputs
-/.next
-/out
 /dist
-/build
 
-# Next.js generated
-next-env.d.ts
+# Astro generated
+/.astro
 
 # Misc
 .DS_Store

@@ -4,39 +4,32 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "astro dev",
+    "build": "astro build",
     "build:clean": "rm -rf node_modules && pnpm install --frozen-lockfile && pnpm run build",
-    "start": "next start",
-    "lint": "eslint .",
+    "preview": "astro preview",
+    "lint": "astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
-  "//engines": "Node must be declared even though installs use pnpm: `next` is a Node program (#!/usr/bin/env node, engines.node >=20.9.0). Declaring only a package manager here once left Vercel provisioning a Bun-only build with no node on PATH, so `next build` died with `env: 'node': No such file or directory` (exit 127).",
+  "//engines": "Node must be declared even though installs use pnpm: `astro` is a Node program. Declaring only a package manager here once left Vercel provisioning a Bun-only build with no node on PATH, so the build died with `env: 'node': No such file or directory` (exit 127).",
   "engines": {
     "node": ">=22"
   },
   "packageManager": "pnpm@12.10.1",
   "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@lucide/astro": "^1.94.0",
+    "astro": "^7.5.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "gray-matter": "^4.0.3",
-    "lucide-react": "^1.94.0",
-    "next": "^16.5.3",
-    "next-themes": "^0.4.6",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-markdown": "^10.1.0",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^26.6.12",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "eslint": "^9.39.5",
-    "eslint-config-next": "^16.5.3",
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
     "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   }

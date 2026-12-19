@@ -1,0 +1,124 @@
+---
+import { ArrowLeft } from '@lucide/astro';
+import SectionLabel from '@/components/SectionLabel.astro';
+import { buttonVariants } from '@/lib/button';
+import { linkVariants } from '@/lib/link-variants';
+import { badgeVariants } from '@/lib/badge';
+import { cn, formatDate } from '@/lib/utils';
+import { languageColor } from '@/lib/languages';
+import { STATUS_BADGE, statusLabel } from '@/lib/work-status';
+import type { WorkItem } from '@/lib/work-content';
+
+const STATUS_TEXT = {
+  done: 'text-(--status-done)',
+  active: 'text-(--status-active)',
+  ghost: '',
+} as const;
+
+interface Props {
+  item: WorkItem;
+}
+const { item } = Astro.props;
+const [language, ...topics] = item.tags;
+
+const actions = [
+  item.github && { href: item.github, label: 'View code' },
+  item.demo && { href: item.demo, label: 'Open demo', primary: true },
+  item.pdf && { href: item.pdf, label: 'Read PDF', primary: true },
+].filter(Boolean) as { href: string; label: string; primary?: boolean }[];
+---
+
+<header class="pt-12 md:pt-16">
+  <a
+    href="/#work"
+    class={cn(
+      linkVariants(),
+      'inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase'
+    )}
+  >
+    <ArrowLeft class="h-3.5 w-3.5" />
+    All work
+  </a>
+
+  <h1
+    class="mt-6 text-4xl font-semibold tracking-tight text-balance md:text-5xl"
+  >
+    {item.title}
+  </h1>
+
+  {/* A paper is introduced by its authors, a project by what it does. */}
+  {
+    item.kind === 'research' && item.authors && item.authors.length > 0 ? (
+      <p class="mt-6 text-lg leading-relaxed text-muted-foreground">
+        {item.authors.join(', ')}
+      </p>
+    ) : (
+      item.description && (
+        <p class="mt-6 text-lg leading-relaxed text-muted-foreground md:text-xl">
+          {item.description}
+        </p>
+      )
+    )
+  }
+
+  <!-- Facts, in the same mono voice as the hero credentials line. -->
+  <p
+    class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-muted-foreground"
+  >
+    {
+      language && (
+        <span class="flex items-center gap-1.5">
+          <span
+            class="h-2.5 w-2.5 rounded-full"
+            style={{ backgroundColor: languageColor(language) }}
+          />
+          {language}
+        </span>
+      )
+    }
+    <!-- Text, not a badge: the facts row stays one mono line. Same colour as the card's badge. -->
+    <span class={STATUS_TEXT[STATUS_BADGE[item.status]]}>
+      {statusLabel(item.status)}
+    </span>
+    <time datetime={item.date}>{formatDate(item.date)}</time>
+    {item.conference && <span>{item.conference}</span>}
+  </p>
+
+  {
+    topics.length > 0 && (
+      <ul class="mt-5 flex flex-wrap gap-1.5">
+        {topics.map(topic => (
+          <li class={badgeVariants({ variant: 'soft' })}>{topic}</li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    actions.length > 0 && (
+      <div class="mt-8 flex flex-wrap gap-2">
+        {actions.map(action => (
+          <a
+            href={action.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={buttonVariants({
+              variant: action.primary ? 'primary' : 'default',
+            })}
+          >
+            {action.label}
+          </a>
+        ))}
+      </div>
+    )
+  }
+</header>
+
+{
+  item.abstract && (
+    <section class="pt-14">
+      <SectionLabel>Abstract</SectionLabel>
+      <p class="text-base leading-relaxed">{item.abstract}</p>
+    </section>
+  )
+}

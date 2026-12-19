@@ -1,0 +1,35 @@
+---
+import Motif from './Motif.astro';
+import { T, svgProps } from './circuit';
+import { cn } from '@/lib/utils';
+
+/*
+ * Below xl there are no margins to draw in, so the same four motifs sit in a
+ * row under the copy. Scales to the column; the heavier stroke keeps it near
+ * 1.25px at the usual widths.
+ */
+const { class: className } = Astro.props;
+---
+
+<svg
+  {...svgProps}
+  viewBox="0 0 624 124"
+  stroke-width="2"
+  class={cn('pointer-events-none h-auto w-full max-w-[26rem]', className)}
+>
+  <Motif name="computer" x={60} y={62} style={T.computer} />
+  <g class="circuit-draw" style={T.trace1}>
+    <path pathLength="1" d="M 110 62 H 188"></path>
+  </g>
+  <Motif name="chip" x={230} y={62} style={T.chip} />
+  <g class="circuit-draw" style={T.trace2}>
+    <path pathLength="1" d="M 272 62 H 367"></path>
+    <circle class="circuit-fade" cx="320" cy="62" r="3" fill="var(--background)"
+    ></circle>
+  </g>
+  <Motif name="gear" x={400} y={62} style={T.gear} />
+  <g class="circuit-draw" style={T.trace3}>
+    <path pathLength="1" d="M 433 62 H 526"></path>
+  </g>
+  <Motif name="sphere" x={570} y={62} style={T.sphere} />
+</svg>
