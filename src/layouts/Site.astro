@@ -39,8 +39,16 @@ const ogTitle = title ?? homeTitle;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Browser chrome matches `background` in each theme, so the page has no seam. -->
-    <meta name="theme-color" content="#f8fafd" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1c232a" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="theme-color"
+      content="#f8fafd"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#1c232a"
+      media="(prefers-color-scheme: dark)"
+    />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -57,9 +65,15 @@ const ogTitle = title ?? homeTitle;
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={OG_IMAGE_ALT} />
-    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
-    {authors.map(a => <meta property="article:author" content={a} />)}
-    {tags.map(t => <meta property="article:tag" content={t} />)}
+    {publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
+    {authors.map(a => (
+      <meta property="article:author" content={a} />
+    ))}
+    {tags.map(t => (
+      <meta property="article:tag" content={t} />
+    ))}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={description} />
@@ -79,7 +93,8 @@ const ogTitle = title ?? homeTitle;
         } catch {}
         const dark =
           saved === 'dark' ||
-          (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          (saved !== 'light' &&
+            matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.add(dark ? 'dark' : 'light');
       })();
     </script>

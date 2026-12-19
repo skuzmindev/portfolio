@@ -80,8 +80,7 @@
   --color-border: var(--border);
   --color-ring: var(--ring);
 
-  --font-mono:
-    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {

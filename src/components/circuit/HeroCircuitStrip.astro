@@ -24,7 +24,12 @@ const { class: className } = Astro.props;
   <Motif name="chip" x={230} y={62} style={T.chip} />
   <g class="circuit-draw" style={T.trace2}>
     <path pathLength="1" d="M 272 62 H 367"></path>
-    <circle class="circuit-fade" cx="320" cy="62" r="3" fill="var(--background)"
+    <circle
+      class="circuit-fade"
+      cx="320"
+      cy="62"
+      r="3"
+      fill="var(--background)"
     ></circle>
   </g>
   <Motif name="gear" x={400} y={62} style={T.gear} />

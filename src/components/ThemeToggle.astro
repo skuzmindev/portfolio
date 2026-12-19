@@ -22,10 +22,7 @@ const swapIcon =
     class={cn(swapIcon, 'rotate-45 opacity-0 dark:rotate-0 dark:opacity-100')}
   />
   <Sun
-    class={cn(
-      swapIcon,
-      'rotate-0 opacity-100 dark:-rotate-45 dark:opacity-0'
-    )}
+    class={cn(swapIcon, 'rotate-0 opacity-100 dark:-rotate-45 dark:opacity-0')}
   />
 </button>
 
@@ -38,7 +35,10 @@ const swapIcon =
     root.classList.toggle('dark', dark);
     root.classList.toggle('light', !dark);
     button.setAttribute('aria-pressed', String(dark));
-    button.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+    button.setAttribute(
+      'aria-label',
+      `Switch to ${dark ? 'light' : 'dark'} theme`
+    );
   }
 
   button.addEventListener('click', () => {

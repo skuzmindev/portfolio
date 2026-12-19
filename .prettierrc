@@ -10,7 +10,5 @@
   "jsxSingleQuote": false,
   "quoteProps": "as-needed",
   "useTabs": false,
-  "plugins": [
-    "prettier-plugin-astro"
-  ]
+  "plugins": ["prettier-plugin-astro"]
 }

@@ -4,8 +4,7 @@ This is my personal website that serves as a portfolio for my Software Engineeri
 
 ## Tech stack
 
-- Next.js (App Router)
-- React 19
+- Astro 7 (static output)
 - TypeScript
 - Tailwind CSS v4
-- Markdown files in `content/work/`
+- Markdown files in `content/work/`, as an Astro content collection

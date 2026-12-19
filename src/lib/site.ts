@@ -15,6 +15,5 @@ export const SITE_NAME = 'Serhii Kuzmin';
 
 export const OG_IMAGE_ALT = 'Serhii Kuzmin — backend and systems engineer';
 
-// shortcut: the share card is a PNG captured from the Next build's generated
-// card; regenerate it (e.g. satori) if TAGLINE or the domain changes.
+/** Built by src/pages/opengraph-image.png.ts. */
 export const OG_IMAGE = '/opengraph-image.png';

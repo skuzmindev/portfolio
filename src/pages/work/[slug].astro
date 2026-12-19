@@ -9,7 +9,10 @@ import { youtubeEmbedUrl } from '@/lib/utils';
 
 export const getStaticPaths = (async () => {
   const entries = await getCollection('work');
-  return entries.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+  return entries.map(entry => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
 }) satisfies GetStaticPaths;
 
 const { entry } = Astro.props;
@@ -31,32 +34,28 @@ const isResearch = item.kind === 'research';
   <div class="mx-auto max-w-3xl">
     <ContentHeader item={item} />
 
-    {
-      embed && (
-        <section class="pt-16">
-          <SectionLabel>{isResearch ? 'Presentation' : 'Demo'}</SectionLabel>
-          <div class="aspect-video w-full overflow-hidden rounded-lg">
-            <iframe
-              src={embed}
-              title={isResearch ? 'Research video' : 'Project video'}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-              class="h-full w-full"
-            />
-          </div>
-        </section>
-      )
-    }
+    {embed && (
+      <section class="pt-16">
+        <SectionLabel>{isResearch ? 'Presentation' : 'Demo'}</SectionLabel>
+        <div class="aspect-video w-full overflow-hidden rounded-lg">
+          <iframe
+            src={embed}
+            title={isResearch ? 'Research video' : 'Project video'}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            class="h-full w-full"
+          />
+        </div>
+      </section>
+    )}
 
-    {
-      item.content && (
-        <section class="pt-16">
-          <SectionLabel>Write-up</SectionLabel>
-          <div class="prose">
-            <Content />
-          </div>
-        </section>
-      )
-    }
+    {item.content && (
+      <section class="pt-16">
+        <SectionLabel>Write-up</SectionLabel>
+        <div class="prose">
+          <Content />
+        </div>
+      </section>
+    )}
   </div>
 </Site>

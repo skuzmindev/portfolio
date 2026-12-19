@@ -13,56 +13,71 @@ interface Props {
   style: string;
 }
 const { name, x, y, style } = Astro.props;
-const label = { fill: INK, stroke: 'none', 'font-size': 10, class: 'font-mono' };
+const label = {
+  fill: INK,
+  stroke: 'none',
+  'font-size': 10,
+  class: 'font-mono',
+};
 ---
 
 <g class="circuit-draw" transform={`translate(${x} ${y})`} style={style}>
-  {
-    name === 'computer' && (
-      <Fragment>
-        <rect pathLength="1" x="-50" y="-40" width="100" height="66" rx="6" />
-        <rect pathLength="1" x="-43" y="-33" width="86" height="46" rx="2" />
-        <path pathLength="1" d="M -35 -23 l 6 5 l -6 5 M -24 -13 h 9" />
-        <path pathLength="1" d="M -35 -4 h 30 M -35 3 h 18" />
-        <path pathLength="1" d="M -8 26 l -4 14 M 8 26 l 4 14 M -24 40 h 48" />
-      </Fragment>
-    )
-  }
-  {
-    name === 'chip' && (
-      <Fragment>
-        <rect pathLength="1" x="-32" y="-32" width="64" height="64" rx="4" />
-        <rect pathLength="1" x="-16" y="-16" width="32" height="32" rx="2" />
-        <path pathLength="1" d={CHIP_PINS} />
-        <circle class="circuit-fade" cx="-24" cy="-24" r="2" fill={INK} stroke="none" />
-      </Fragment>
-    )
-  }
-  {
-    name === 'gear' && (
-      <Fragment>
-        {/* Filled so the wide layout's drop line can run up behind it. */}
-        <path pathLength="1" d={gearPath()} fill="var(--background)" />
-        <circle pathLength="1" r="13" />
-        <circle pathLength="1" r="4" />
-      </Fragment>
-    )
-  }
-  {
-    name === 'sphere' && (
-      <Fragment>
-        <circle pathLength="1" r="44" />
-        <path pathLength="1" d="M -44 0 A 44 12 0 0 0 44 0" />
-        <path pathLength="1" d="M 0 0 L 26 -32" />
-        <path
-          class="circuit-fade"
-          stroke-dasharray="2 3"
-          d="M -44 0 A 44 12 0 0 1 44 0 M 0 -44 V 44 M 26 -32 V 9.7 L 0 0"
-        />
-        <circle class="circuit-fade" cx="26" cy="-32" r="2.5" fill={INK} stroke="none" />
-        <text x="8" y="-48" {...label}>|0⟩</text>
-        <text x="8" y="58" {...label}>|1⟩</text>
-      </Fragment>
-    )
-  }
+  {name === 'computer' && (
+    <Fragment>
+      <rect pathLength="1" x="-50" y="-40" width="100" height="66" rx="6" />
+      <rect pathLength="1" x="-43" y="-33" width="86" height="46" rx="2" />
+      <path pathLength="1" d="M -35 -23 l 6 5 l -6 5 M -24 -13 h 9" />
+      <path pathLength="1" d="M -35 -4 h 30 M -35 3 h 18" />
+      <path pathLength="1" d="M -8 26 l -4 14 M 8 26 l 4 14 M -24 40 h 48" />
+    </Fragment>
+  )}
+  {name === 'chip' && (
+    <Fragment>
+      <rect pathLength="1" x="-32" y="-32" width="64" height="64" rx="4" />
+      <rect pathLength="1" x="-16" y="-16" width="32" height="32" rx="2" />
+      <path pathLength="1" d={CHIP_PINS} />
+      <circle
+        class="circuit-fade"
+        cx="-24"
+        cy="-24"
+        r="2"
+        fill={INK}
+        stroke="none"
+      />
+    </Fragment>
+  )}
+  {name === 'gear' && (
+    <Fragment>
+      {/* Filled so the wide layout's drop line can run up behind it. */}
+      <path pathLength="1" d={gearPath()} fill="var(--background)" />
+      <circle pathLength="1" r="13" />
+      <circle pathLength="1" r="4" />
+    </Fragment>
+  )}
+  {name === 'sphere' && (
+    <Fragment>
+      <circle pathLength="1" r="44" />
+      <path pathLength="1" d="M -44 0 A 44 12 0 0 0 44 0" />
+      <path pathLength="1" d="M 0 0 L 26 -32" />
+      <path
+        class="circuit-fade"
+        stroke-dasharray="2 3"
+        d="M -44 0 A 44 12 0 0 1 44 0 M 0 -44 V 44 M 26 -32 V 9.7 L 0 0"
+      />
+      <circle
+        class="circuit-fade"
+        cx="26"
+        cy="-32"
+        r="2.5"
+        fill={INK}
+        stroke="none"
+      />
+      <text x="8" y="-48" {...label}>
+        |0⟩
+      </text>
+      <text x="8" y="58" {...label}>
+        |1⟩
+      </text>
+    </Fragment>
+  )}
 </g>
