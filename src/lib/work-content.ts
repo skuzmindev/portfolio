@@ -37,6 +37,7 @@ export interface WorkItem extends WorkSummary {
   content: string;
   abstract?: string;
   pdf?: string;
+  poster?: string;
 }
 
 /** Frontmatter is untyped YAML — nothing validates it before it reaches here. */
@@ -122,5 +123,6 @@ export function toWorkItem(entry: WorkEntry): WorkItem {
     content: entry.body?.trim() ?? '',
     abstract: str(data.abstract),
     pdf: str(data.pdf),
+    poster: str(data.poster),
   };
 }

@@ -24,6 +24,7 @@ const [language, ...topics] = item.tags;
 const actions = [
   item.github && { href: item.github, label: 'View code' },
   item.demo && { href: item.demo, label: 'Open demo', primary: true },
+  item.poster && { href: item.poster, label: 'View poster' },
   item.pdf && { href: item.pdf, label: 'Read PDF', primary: true },
 ].filter(Boolean) as { href: string; label: string; primary?: boolean }[];
 ---

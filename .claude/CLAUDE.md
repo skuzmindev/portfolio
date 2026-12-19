@@ -84,7 +84,7 @@ frontmatter is the discriminant:
 
 - **Shared**: `title`, `description`, `date`, `status`, `tags[]`, `youtubeUrl`
 - **Project by convention**: `github`, `demo`
-- **Research by convention**: `abstract`, `authors[]`, `conference`, `pdf`
+- **Research by convention**: `abstract`, `authors[]`, `conference`, `pdf`, `poster`
 
 **`kind` gates almost nothing.** It selects the card icon and decides whether a card and detail header lead with `authors[]` or
 with `description` — that is the whole list. Every field above is parsed by
@@ -108,8 +108,8 @@ The first entry of `tags[]` is treated as the primary language (project) or fiel
 
 Two shapes in `work-content.ts`:
 
-- `getAllWork(): WorkSummary[]` — every entry, newest first. No `content`, `abstract`, `pdf`.
-- `toWorkItem(entry): WorkItem` — `WorkSummary` plus those three, for the detail page.
+- `getAllWork(): WorkSummary[]` — every entry, newest first. No `content`, `abstract`, `pdf`, `poster`.
+- `toWorkItem(entry): WorkItem` — `WorkSummary` plus those four, for the detail page.
 
 Keep the split: `WorkCard` takes `WorkSummary`; `ContentHeader` takes `WorkItem`.
 
