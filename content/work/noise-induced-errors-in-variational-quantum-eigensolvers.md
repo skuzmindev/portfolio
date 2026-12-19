@@ -14,7 +14,6 @@ tags:
   - Hybrid quantum-classical
   - Reproducible experiments
 github: 'https://github.com/skuzmindev/vqe-web'
-pdf: '/docs/noise-induced-errors-in-variational-quantum-eigensolvers.pdf'
 poster: '/docs/noise-induced-errors-in-variational-quantum-eigensolvers-poster.pdf'
 abstract: >-
   The Variational Quantum Eigensolver (VQE) is a hybrid quantum-classical
