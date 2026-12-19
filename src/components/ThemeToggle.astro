@@ -41,14 +41,25 @@ const swapIcon =
     );
   }
 
+  // Storage can throw (blocked cookies, sandboxed frames); the toggle still works.
+  function saved() {
+    try {
+      return localStorage.getItem('theme');
+    } catch {
+      return null;
+    }
+  }
+
   button.addEventListener('click', () => {
     const dark = !root.classList.contains('dark');
-    localStorage.setItem('theme', dark ? 'dark' : 'light');
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    } catch {}
     apply(dark);
   });
   // Follow the OS until the visitor picks a theme.
   system.addEventListener('change', e => {
-    if (!localStorage.getItem('theme')) apply(e.matches);
+    if (!saved()) apply(e.matches);
   });
   apply(root.classList.contains('dark'));
 </script>

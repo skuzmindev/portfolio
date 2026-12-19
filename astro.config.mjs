@@ -10,6 +10,10 @@ export default defineConfig({
   build: { format: 'file' },
   trailingSlash: 'never',
   // The /work redirect lives in public/_redirects (a real 308 on Cloudflare).
-  markdown: { processor: unified({ rehypePlugins: [rehypeWork] }) },
+  markdown: {
+    processor: unified({ rehypePlugins: [rehypeWork] }),
+    // Shiki's inline github-dark background would override `.prose pre`.
+    syntaxHighlight: false,
+  },
   vite: { plugins: [tailwindcss()] },
 });
