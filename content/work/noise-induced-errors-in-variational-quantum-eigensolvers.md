@@ -27,6 +27,14 @@ conference: Celebration of Student Scholars - University of Scranton
 
 The poster is what I presented at the Celebration of Student Scholars in May 2026. Looking back at it in December, I found that some of my initial analysis had flaws. The data itself holds up. I reran every experiment from the poster, and all eight leakage percentages came back within one error bar. However, a few of the things I said about that data were wrong or went too far. I kept the poster as I presented it, with two small fixes: the sign of _H_ in the Figure 1 caption and a ZIP code. The corrections are below as errata.
 
+## Interactive Explorer
+
+The figures on the poster came from standalone scripts. If I wanted to see a readout error I never plotted, I had to edit a constant and run the script again. [VQE Explorer](https://github.com/skuzmindev/vqe-web) removes that step. It is a Streamlit dashboard that calls the same experiment scripts directly, across nine scenarios: six single-qubit Hamiltonians and three two-qubit ones, including _Z ⊗ Z_ and the Heisenberg model. For each one I can run VQE, sweep the parameter landscape and draw measurement histograms with a readout error from 0 to 25%.
+
+Every run is seeded, and the seed is shown under the histogram, so any figure can be regenerated exactly. The scripts still run on their own and keep their own noise parameters. The dashboard imports them directly, so the app always matches the scripts.
+
+One constraint shaped it more than anything else. A simulator built from FakeSherbrooke takes about 58 MB, and Qiskit Aer does not give that memory back. So the app builds one per fake device and shares it across all nine scenarios. It runs locally as a research tool.
+
 ## Errata
 
 ### 1. The noise model was more than depolarizing
@@ -45,22 +53,4 @@ Which of the two the optimiser finds also depends on the SciPy version. With Sci
 
 ### 4. I did not look at the energy
 
-The poster showed the wrong-state probability going up with the error rate. However, VQE is about the energy, and the poster never reported it. A symmetric readout error _p_ scales every Z-type expectation value by (1 − 2_p_) per qubit. At 20% readout error the one-qubit energy reads −0.59 and the two-qubit energy reads −0.34, instead of −1. More shots shrink the error bars, but the gap stays.
-
-### What I would do next
-
-The readout bias is predictable, so it can be divided out. That is the first thing I would add, along with how many extra shots the correction costs. I optimised the parameters without noise and only added noise when evaluating the result. Next I would like to optimise directly on noisy energies. I would also like to try asymmetric readout error, since a real qubit can relax while it is being measured. Also, both Hamiltonians here are a single Pauli string. Molecular Hamiltonians have many terms acting on different numbers of qubits. Each term is scaled by a different factor, so the minimum itself can move. Finally, I would seed every run and pin the exact package versions, so that each figure can be regenerated exactly.
-
----
-
-## Interactive Explorer
-
-The study's figures came from standalone scripts, which makes them fixed — asking what happens at a readout error the study never plotted meant editing a constant and re-running. [VQE Explorer](https://github.com/skuzmindev/vqe-web) removes that step: a FastAPI service imports the same experiment scripts and exposes them as JSON, and a Next.js dashboard drives them across nine scenarios — expectation values, parameter landscapes, COBYLA optimisation traces, and measurement histograms. Every sampling route takes an explicit readout error and RNG seed and echoes both back, so any figure the app draws names the settings that produced it and can be regenerated exactly. The scripts remain runnable on their own and stay the single source of truth for their own noise parameters; the web layer reads them rather than reimplementing them.
-
-One constraint shaped the backend more than any other: Qiskit Aer's hardware-calibrated simulators cost roughly 58 MB each and do not release that memory when dropped, so the app builds one per fake backend and shares it across all nine scenarios instead of constructing one per scenario. It runs locally as a research tool.
-
----
-
-## Acknowledgements
-
-This work was supported in part by a NASA minigrant awarded through the Pennsylvania Space Grant Consortium.
+The poster showed the wrong-state probability going up with the error rate. However, VQE is about the energy, and the poster never reported it. A symmetric readout error _p_ scales every Z-type expectation value by (1 − 2*p*) per qubit. At 20% readout error the one-qubit energy reads −0.59 and the two-qubit energy reads −0.34, instead of −1. More shots shrink the error bars, but the gap stays.

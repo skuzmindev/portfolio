@@ -97,16 +97,17 @@
 
 /*
  * Markdown write-ups (rendered by Astro, reshaped by lib/rehype-work.ts).
- * Headings arrive shifted down one level; hairline rules under the top two.
+ * Headings arrive shifted down one level. No rules under them: a page reads
+ * as one piece, and an explicit --- is the only divider.
  */
 .prose {
   @apply text-base wrap-break-word;
 
   & h2 {
-    @apply mt-8 mb-4 border-b border-border pb-2 text-2xl font-semibold first:mt-0;
+    @apply mt-10 mb-4 text-2xl font-semibold first:mt-0;
   }
   & h3 {
-    @apply mt-8 mb-4 border-b border-border pb-2 text-xl font-semibold first:mt-0;
+    @apply mt-10 mb-4 text-xl font-semibold first:mt-0;
   }
   & h4 {
     @apply mt-6 mb-3 text-base font-semibold;
