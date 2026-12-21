@@ -41,25 +41,31 @@ conference: Celebration of Student Scholars - University of Scranton
 
 ## Reflection
 
-The poster is what I presented at the Celebration of Student Scholars in May 2026. The paper came later, in December. Writing the paper made me redo parts of the analysis, and a few of my poster conclusions did not hold up. This page is about what changed and why. The poster linked here has two small corrections: the sign of _H_ in the Figure 1 caption and a ZIP code. Everything else is as I presented it.
+The poster is what I presented at the Celebration of Student Scholars in May 2026. Looking back at it in December, I found that some of my initial analysis had flaws. The data itself holds up. I reran every experiment from the poster, and all eight leakage percentages came back within one error bar. However, a few of the things I said about that data were wrong or went too far. I kept the poster as I presented it, with two small fixes: the sign of _H_ in the Figure 1 caption and a ZIP code. The corrections are below as errata.
 
-### The second ground state
+## Errata
 
-On the poster I scored the two-qubit system by one state, |10⟩. That was the state the optimiser landed on. However, _H = Z ⊗ Z_ has two ground states, |01⟩ and |10⟩, and both have energy −1. The exact state already put 4.8% of its probability on |01⟩. A double bit flip turns |10⟩ into |01⟩, which is still a correct answer. Counting only |10⟩ made the noise look worse than it was. At 20% readout error, |10⟩ alone falls to 0.596, while the whole ground subspace falls to 0.675.
+### 1. The noise model was more than depolarizing
 
-### Readout error is a bias
+The poster calls the synthetic model "depolarizing". It actually had three errors: depolarizing and thermal relaxation errors on the gates, plus the readout error I was varying. Also, the readout error does almost all of the work. On one qubit the gates add a fixed 0.55 percentage points of leakage, and the rest is the readout setting itself. That is 91% of the leakage at 5% readout error and 98% at 20%. So the rising curve on the poster mostly shows the readout error I put in coming back out.
 
-The poster showed the wrong-state probability going up with the error rate. It did not say what that does to the energy. In the paper I worked it out. A symmetric readout error _p_ scales every Z-type expectation value by (1 − 2_p_) per qubit. More shots shrink the error bars, but the gap stays. At _p_ = 20% the two-qubit energy reads −0.350 instead of −1. The good news is that a predictable bias can be divided out. After the correction the energies come back to about −0.99 for one qubit and between −0.95 and −0.97 for two. However, the correction has a price. At _p_ = 20% on two qubits it needs about 7.7 times as many shots for the same precision.
+### 2. The hardware comparison was not fair
 
-### What the flat line meant
+On the poster I compared the noise model with FakeManilaV2 and FakeSherbrooke and read the gap as real hardware being more stable. However, the calibrated backends do not take the readout error rate as an input. They use a fixed snapshot of the device. On the qubit my circuit ran on, FakeManilaV2 has about 1.4% readout error, and FakeSherbrooke is below 1% on both qubits I used. That is why their bars stay flat across all four figures. The range from 5% to 20% was a stress test, several times harsher than those devices. My conclusions about rising error rates hold for the noise model only.
 
-On the poster I compared the noise model with the FakeManilaV2 backend and read the gap as real hardware being more stable. That comparison was not fair. The calibrated backends do not take the readout error rate as an input. Their readout error comes from a fixed snapshot of the device, so their line stays flat at every rate I tested. They behave like the noise model would at about 1% readout error. The range from 5% to 20% was a stress test, several times harsher than those devices.
+### 3. The two-qubit system has two ground states
 
-I also called the synthetic model "depolarizing" throughout the poster. It actually had depolarizing and thermal relaxation errors on the gates, plus the readout error I was varying.
+I scored the two-qubit system by one state, |10⟩, the state the optimiser landed on. However, _H = Z ⊗ Z_ has two ground states, |01⟩ and |10⟩, and both have energy −1. A double bit flip turns |10⟩ into |01⟩, which is still a correct answer. Counting only |10⟩ made the noise look worse than it was. At 20% readout error, |10⟩ alone falls to 0.62, while the two together fall to 0.67.
+
+Which of the two the optimiser finds also depends on the SciPy version. With SciPy 1.15 it lands on |10⟩, which matches the poster. With 1.16 it lands on an even mix of both. The sum of the two stays the same, so that is the number I should have reported.
+
+### 4. I did not look at the energy
+
+The poster showed the wrong-state probability going up with the error rate. However, VQE is about the energy, and the poster never reported it. A symmetric readout error _p_ scales every Z-type expectation value by (1 − 2_p_) per qubit. At 20% readout error the one-qubit energy reads −0.59 and the two-qubit energy reads −0.34, instead of −1. More shots shrink the error bars, but the gap stays.
 
 ### What I would do next
 
-I optimised the parameters without noise and only added noise when evaluating the result. Next I would like to optimise directly on noisy energies. I would also like to try asymmetric readout error, since a real qubit can relax while it is being measured. Also, both Hamiltonians here are a single Pauli string. Molecular Hamiltonians have many terms acting on different numbers of qubits. Each term is scaled by a different factor, so the minimum itself can move.
+The readout bias is predictable, so it can be divided out. That is the first thing I would add, along with how many extra shots the correction costs. I optimised the parameters without noise and only added noise when evaluating the result. Next I would like to optimise directly on noisy energies. I would also like to try asymmetric readout error, since a real qubit can relax while it is being measured. Also, both Hamiltonians here are a single Pauli string. Molecular Hamiltonians have many terms acting on different numbers of qubits. Each term is scaled by a different factor, so the minimum itself can move. Finally, I would seed every run and pin the exact package versions, so that each figure can be regenerated exactly.
 
 ---
 
