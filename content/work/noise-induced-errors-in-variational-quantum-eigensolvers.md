@@ -14,24 +14,8 @@ tags:
   - Hybrid quantum-classical
   - Reproducible experiments
 github: 'https://github.com/skuzmindev/vqe-web'
+pdf: '/docs/noise-induced-errors-in-variational-quantum-eigensolvers.pdf'
 poster: '/docs/noise-induced-errors-in-variational-quantum-eigensolvers-poster.pdf'
-abstract: >-
-  The Variational Quantum Eigensolver (VQE) is a hybrid quantum-classical
-  algorithm designed to estimate ground state energies of quantum systems. While
-  VQE offers significant promise for near-term quantum hardware, real devices
-  are susceptible to various forms of noise that can compromise algorithm
-  performance. This study investigates the impact of readout errors on VQE
-  numerical stability by varying measurement error rates across 1-qubit and
-  2-qubit quantum circuits. Using a depolarizing noise model and
-  hardware-calibrated backends (FakeManilaV2 and FakeSherbrooke), we analyze how
-  increasing error rates affect the probability of measuring the correct ground
-  state. Results show that in a 1-qubit system, readout noise causes increasing
-  leakage into incorrect states, with the depolarizing model reaching ~20% error
-  at a 20% noise rate versus ~1.5% for the hardware backend. In the 2-qubit
-  system, noise redistributes measurement probability away from the true ground
-  state, with the depolarizing model showing the largest deviations. These
-  findings underscore the importance of incorporating error mitigation
-  strategies when deploying VQE on real quantum hardware.
 authors:
   - Serhii Kuzmin
   - Tristan D. Mineo
