@@ -2,9 +2,9 @@
 kind: project
 title: Surface Evolver Desktop App
 description: >-
-  A desktop app for macOS and Linux that wraps Ken Brakke's
-  Surface Evolver — a 190,000-line C engine for minimising constrained surface
-  energy — in a modern three-pane interface with a live WebGL viewer.
+  A desktop app for macOS and Linux built around Ken Brakke's Surface Evolver,
+  a 190,000-line C engine for minimising the energy of constrained surfaces. It
+  wraps the engine in a three-pane interface with a live WebGL viewer.
 date: '2026-08-29'
 status: completed
 tags:
